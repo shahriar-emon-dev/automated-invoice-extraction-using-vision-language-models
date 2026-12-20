@@ -1,0 +1,12 @@
+Error Taxonomy Class,Cond_A_Count,Cond_A_Pct,Cond_D_Count,Cond_D_Pct,Delta_D_minus_A
+Missing Field / Empty Extraction,2,0.6,0,0.0,-2
+Date Semantic Error (Wrong Date Extracted),24,6.9,24,6.9,0
+Date Superficial Format Difference Only,36,10.4,322,92.8,286
+Numeric Digit Ambiguity (<=2 Digit Edit),21,6.1,17,4.9,-4
+Total Amount Major Error (Cash/Subtotal Confusion),4,1.2,2,0.6,-2
+Decimal Point / Comma Formatting Error,0,0.0,0,0.0,0
+Vendor Name Truncation / Multi-Line Break,6,1.7,4,1.2,-2
+Vendor Name Hallucination / Wrong Entity,62,17.9,39,11.2,-23
+Address Multi-Line / Character Drift,174,50.1,135,38.9,-39
+Low-Contrast / Thermal Ink Degradation Error,106,30.5,85,24.5,-21
+Scan Skew Misalignment Correlation Error,1,0.3,1,0.3,0

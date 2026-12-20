@@ -1,0 +1,554 @@
+{
+  "in_sample": {
+    "stage3_audit_cm": {
+      "TP": 1,
+      "FP": 2,
+      "FN": 126,
+      "TN": 883,
+      "precision": 0.3333333333333333,
+      "recall": 0.007874015748031496,
+      "specificity": 0.9977401129943503,
+      "f1": 0.015384615384615385
+    },
+    "conditions": {
+      "condition_a": {
+        "field_outcomes": {
+          "company": {
+            "exact_match": 220,
+            "near_match": 18,
+            "wrong_value": 15,
+            "missing_empty": 0
+          },
+          "date": {
+            "exact_match": 236,
+            "near_match": 11,
+            "wrong_value": 6,
+            "missing_empty": 0
+          },
+          "address": {
+            "exact_match": 137,
+            "near_match": 89,
+            "wrong_value": 27,
+            "missing_empty": 0
+          },
+          "total": {
+            "exact_match": 235,
+            "near_match": 9,
+            "wrong_value": 9,
+            "missing_empty": 0
+          }
+        },
+        "binary_entity_detection": {
+          "TP": 828,
+          "FP": 184,
+          "FN": 184,
+          "TN": 0
+        }
+      },
+      "ablation_b0": {
+        "field_outcomes": {
+          "company": {
+            "exact_match": 224,
+            "near_match": 17,
+            "wrong_value": 12,
+            "missing_empty": 0
+          },
+          "date": {
+            "exact_match": 236,
+            "near_match": 14,
+            "wrong_value": 3,
+            "missing_empty": 0
+          },
+          "address": {
+            "exact_match": 142,
+            "near_match": 92,
+            "wrong_value": 19,
+            "missing_empty": 0
+          },
+          "total": {
+            "exact_match": 236,
+            "near_match": 6,
+            "wrong_value": 11,
+            "missing_empty": 0
+          }
+        },
+        "binary_entity_detection": {
+          "TP": 838,
+          "FP": 174,
+          "FN": 174,
+          "TN": 0
+        }
+      },
+      "condition_b": {
+        "field_outcomes": {
+          "company": {
+            "exact_match": 218,
+            "near_match": 28,
+            "wrong_value": 7,
+            "missing_empty": 0
+          },
+          "date": {
+            "exact_match": 226,
+            "near_match": 20,
+            "wrong_value": 7,
+            "missing_empty": 0
+          },
+          "address": {
+            "exact_match": 125,
+            "near_match": 100,
+            "wrong_value": 28,
+            "missing_empty": 0
+          },
+          "total": {
+            "exact_match": 222,
+            "near_match": 12,
+            "wrong_value": 19,
+            "missing_empty": 0
+          }
+        },
+        "binary_entity_detection": {
+          "TP": 791,
+          "FP": 221,
+          "FN": 221,
+          "TN": 0
+        }
+      },
+      "condition_c": {
+        "field_outcomes": {
+          "company": {
+            "exact_match": 234,
+            "near_match": 17,
+            "wrong_value": 2,
+            "missing_empty": 0
+          },
+          "date": {
+            "exact_match": 233,
+            "near_match": 16,
+            "wrong_value": 4,
+            "missing_empty": 0
+          },
+          "address": {
+            "exact_match": 179,
+            "near_match": 67,
+            "wrong_value": 7,
+            "missing_empty": 0
+          },
+          "total": {
+            "exact_match": 239,
+            "near_match": 6,
+            "wrong_value": 8,
+            "missing_empty": 0
+          }
+        },
+        "binary_entity_detection": {
+          "TP": 885,
+          "FP": 127,
+          "FN": 127,
+          "TN": 0
+        }
+      },
+      "condition_d": {
+        "field_outcomes": {
+          "company": {
+            "exact_match": 234,
+            "near_match": 17,
+            "wrong_value": 2,
+            "missing_empty": 0
+          },
+          "date": {
+            "exact_match": 234,
+            "near_match": 16,
+            "wrong_value": 3,
+            "missing_empty": 0
+          },
+          "address": {
+            "exact_match": 179,
+            "near_match": 67,
+            "wrong_value": 7,
+            "missing_empty": 0
+          },
+          "total": {
+            "exact_match": 239,
+            "near_match": 6,
+            "wrong_value": 8,
+            "missing_empty": 0
+          }
+        },
+        "binary_entity_detection": {
+          "TP": 886,
+          "FP": 126,
+          "FN": 126,
+          "TN": 0
+        }
+      }
+    }
+  },
+  "out_of_sample": {
+    "stage3_audit_cm": {
+      "TP": 0,
+      "FP": 0,
+      "FN": 95,
+      "TN": 281,
+      "precision": 0.0,
+      "recall": 0.0,
+      "specificity": 1.0,
+      "f1": 0.0
+    },
+    "conditions": {
+      "condition_a": {
+        "field_outcomes": {
+          "company": {
+            "exact_match": 59,
+            "near_match": 6,
+            "wrong_value": 29,
+            "missing_empty": 0
+          },
+          "date": {
+            "exact_match": 87,
+            "near_match": 6,
+            "wrong_value": 1,
+            "missing_empty": 0
+          },
+          "address": {
+            "exact_match": 34,
+            "near_match": 48,
+            "wrong_value": 10,
+            "missing_empty": 2
+          },
+          "total": {
+            "exact_match": 87,
+            "near_match": 1,
+            "wrong_value": 6,
+            "missing_empty": 0
+          }
+        },
+        "binary_entity_detection": {
+          "TP": 267,
+          "FP": 107,
+          "FN": 109,
+          "TN": 0
+        }
+      },
+      "ablation_b0": {
+        "field_outcomes": {
+          "company": {
+            "exact_match": 59,
+            "near_match": 7,
+            "wrong_value": 28,
+            "missing_empty": 0
+          },
+          "date": {
+            "exact_match": 88,
+            "near_match": 5,
+            "wrong_value": 1,
+            "missing_empty": 0
+          },
+          "address": {
+            "exact_match": 40,
+            "near_match": 45,
+            "wrong_value": 9,
+            "missing_empty": 0
+          },
+          "total": {
+            "exact_match": 88,
+            "near_match": 1,
+            "wrong_value": 5,
+            "missing_empty": 0
+          }
+        },
+        "binary_entity_detection": {
+          "TP": 275,
+          "FP": 101,
+          "FN": 101,
+          "TN": 0
+        }
+      },
+      "condition_b": {
+        "field_outcomes": {
+          "company": {
+            "exact_match": 60,
+            "near_match": 7,
+            "wrong_value": 27,
+            "missing_empty": 0
+          },
+          "date": {
+            "exact_match": 87,
+            "near_match": 5,
+            "wrong_value": 2,
+            "missing_empty": 0
+          },
+          "address": {
+            "exact_match": 22,
+            "near_match": 61,
+            "wrong_value": 11,
+            "missing_empty": 0
+          },
+          "total": {
+            "exact_match": 76,
+            "near_match": 5,
+            "wrong_value": 13,
+            "missing_empty": 0
+          }
+        },
+        "binary_entity_detection": {
+          "TP": 245,
+          "FP": 131,
+          "FN": 131,
+          "TN": 0
+        }
+      },
+      "condition_c": {
+        "field_outcomes": {
+          "company": {
+            "exact_match": 70,
+            "near_match": 8,
+            "wrong_value": 16,
+            "missing_empty": 0
+          },
+          "date": {
+            "exact_match": 89,
+            "near_match": 3,
+            "wrong_value": 2,
+            "missing_empty": 0
+          },
+          "address": {
+            "exact_match": 33,
+            "near_match": 54,
+            "wrong_value": 7,
+            "missing_empty": 0
+          },
+          "total": {
+            "exact_match": 89,
+            "near_match": 1,
+            "wrong_value": 4,
+            "missing_empty": 0
+          }
+        },
+        "binary_entity_detection": {
+          "TP": 281,
+          "FP": 95,
+          "FN": 95,
+          "TN": 0
+        }
+      },
+      "condition_d": {
+        "field_outcomes": {
+          "company": {
+            "exact_match": 70,
+            "near_match": 8,
+            "wrong_value": 16,
+            "missing_empty": 0
+          },
+          "date": {
+            "exact_match": 89,
+            "near_match": 3,
+            "wrong_value": 2,
+            "missing_empty": 0
+          },
+          "address": {
+            "exact_match": 33,
+            "near_match": 54,
+            "wrong_value": 7,
+            "missing_empty": 0
+          },
+          "total": {
+            "exact_match": 89,
+            "near_match": 1,
+            "wrong_value": 4,
+            "missing_empty": 0
+          }
+        },
+        "binary_entity_detection": {
+          "TP": 281,
+          "FP": 95,
+          "FN": 95,
+          "TN": 0
+        }
+      }
+    }
+  },
+  "combined": {
+    "stage3_audit_cm": {
+      "TP": 1,
+      "FP": 2,
+      "FN": 221,
+      "TN": 1164,
+      "precision": 0.3333333333333333,
+      "recall": 0.0045045045045045045,
+      "specificity": 0.9982847341337907,
+      "f1": 0.008888888888888889
+    },
+    "conditions": {
+      "condition_a": {
+        "field_outcomes": {
+          "company": {
+            "exact_match": 279,
+            "near_match": 24,
+            "wrong_value": 44,
+            "missing_empty": 0
+          },
+          "date": {
+            "exact_match": 323,
+            "near_match": 17,
+            "wrong_value": 7,
+            "missing_empty": 0
+          },
+          "address": {
+            "exact_match": 171,
+            "near_match": 137,
+            "wrong_value": 37,
+            "missing_empty": 2
+          },
+          "total": {
+            "exact_match": 322,
+            "near_match": 10,
+            "wrong_value": 15,
+            "missing_empty": 0
+          }
+        },
+        "binary_entity_detection": {
+          "TP": 1095,
+          "FP": 291,
+          "FN": 293,
+          "TN": 0
+        }
+      },
+      "ablation_b0": {
+        "field_outcomes": {
+          "company": {
+            "exact_match": 283,
+            "near_match": 24,
+            "wrong_value": 40,
+            "missing_empty": 0
+          },
+          "date": {
+            "exact_match": 324,
+            "near_match": 19,
+            "wrong_value": 4,
+            "missing_empty": 0
+          },
+          "address": {
+            "exact_match": 182,
+            "near_match": 137,
+            "wrong_value": 28,
+            "missing_empty": 0
+          },
+          "total": {
+            "exact_match": 324,
+            "near_match": 7,
+            "wrong_value": 16,
+            "missing_empty": 0
+          }
+        },
+        "binary_entity_detection": {
+          "TP": 1113,
+          "FP": 275,
+          "FN": 275,
+          "TN": 0
+        }
+      },
+      "condition_b": {
+        "field_outcomes": {
+          "company": {
+            "exact_match": 278,
+            "near_match": 35,
+            "wrong_value": 34,
+            "missing_empty": 0
+          },
+          "date": {
+            "exact_match": 313,
+            "near_match": 25,
+            "wrong_value": 9,
+            "missing_empty": 0
+          },
+          "address": {
+            "exact_match": 147,
+            "near_match": 161,
+            "wrong_value": 39,
+            "missing_empty": 0
+          },
+          "total": {
+            "exact_match": 298,
+            "near_match": 17,
+            "wrong_value": 32,
+            "missing_empty": 0
+          }
+        },
+        "binary_entity_detection": {
+          "TP": 1036,
+          "FP": 352,
+          "FN": 352,
+          "TN": 0
+        }
+      },
+      "condition_c": {
+        "field_outcomes": {
+          "company": {
+            "exact_match": 304,
+            "near_match": 25,
+            "wrong_value": 18,
+            "missing_empty": 0
+          },
+          "date": {
+            "exact_match": 322,
+            "near_match": 19,
+            "wrong_value": 6,
+            "missing_empty": 0
+          },
+          "address": {
+            "exact_match": 212,
+            "near_match": 121,
+            "wrong_value": 14,
+            "missing_empty": 0
+          },
+          "total": {
+            "exact_match": 328,
+            "near_match": 7,
+            "wrong_value": 12,
+            "missing_empty": 0
+          }
+        },
+        "binary_entity_detection": {
+          "TP": 1166,
+          "FP": 222,
+          "FN": 222,
+          "TN": 0
+        }
+      },
+      "condition_d": {
+        "field_outcomes": {
+          "company": {
+            "exact_match": 304,
+            "near_match": 25,
+            "wrong_value": 18,
+            "missing_empty": 0
+          },
+          "date": {
+            "exact_match": 323,
+            "near_match": 19,
+            "wrong_value": 5,
+            "missing_empty": 0
+          },
+          "address": {
+            "exact_match": 212,
+            "near_match": 121,
+            "wrong_value": 14,
+            "missing_empty": 0
+          },
+          "total": {
+            "exact_match": 328,
+            "near_match": 7,
+            "wrong_value": 12,
+            "missing_empty": 0
+          }
+        },
+        "binary_entity_detection": {
+          "TP": 1167,
+          "FP": 221,
+          "FN": 221,
+          "TN": 0
+        }
+      }
+    }
+  }
+}

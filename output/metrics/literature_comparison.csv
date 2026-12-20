@@ -1,0 +1,22 @@
+Category,Method / Model,Dataset & Split,Reported Metric,Score_%,Requires_OCR,Directly_SROIE_Comparable
+Published SROIE Benchmark,"LayoutLM (Xu et al., 2020; via Krieger 2023)",SROIE Standard Test (347),Entity F1,95.24,Yes,Yes (Standard Split)
+Published SROIE Benchmark,"PICK (Yu et al., 2021; via Krieger 2023)",SROIE Standard Test (347),mEF,96.1,Yes,Yes (Standard Split)
+Published SROIE Benchmark,"TRIE (Zhang et al., 2020; via Krieger 2023)",SROIE Standard Test (347),Entity F1,96.18,End-to-End OCR,Yes (Standard Split)
+Published SROIE Benchmark,"LayoutLMv2 (Xu et al., 2021; via Krieger 2023)",SROIE Standard Test (347),Entity F1,97.81,Yes,Yes (Standard Split)
+Published SROIE Benchmark,"LAMBERT (Garncarek et al., 2021; via Krieger 2023)",SROIE Standard Test (347),Entity F1,98.17,Yes,Yes (Standard Split)
+Cross-Domain Context,"LayoutLM v1 Base (Krieger et al., 2023)","1,059 German Enterprise Invoices (In-Sample, 9-fold)",Macro F1 (14 classes),87.61,Yes (Tesseract 4.0),No (Different Corpus)
+Cross-Domain Context,"LayoutLM v1 Base (Krieger et al., 2023)","1,059 German Enterprise Invoices (Out-of-Sample)",Macro F1 (14 classes),70.19,Yes (Tesseract 4.0),No (Different Corpus)
+Cross-Domain Context,"Docling v2.48.0 (Yashwant, Dubey, Paikray & Thulsiram, 2025)",102 Multilingual Invoices (Custom),Overall Field Acc,63.0,Yes (Docling OCR),No (Different Corpus)
+Cross-Domain Context,"LlamaExtractor (Yashwant, Dubey, Paikray & Thulsiram, 2025)",102 Multilingual Invoices (Custom),Overall Field Acc,94.0,No (Cloud LLM API),No (Different Corpus)
+Cross-Domain Context,"YOLOv5 + Fine-Tuned TTUR (Arslan, 2022)",240 Test Turkish E-Archive Invoices (7 fields),Avg F-Score / Acc w/ Corr,94.74,Yes (Tesseract TTUR),No (Different Corpus)
+Cross-Domain Context,"InvoiceOCR DB/SAST+SRN (Wang, Zhang & Yu, 2026)","6,349 Chinese Power-Grid Invoices (Paper / Electronic)",Text Recog Acc (Paper),82.0,Yes (Scene-Text OCR),No (Different Corpus)
+Survey Reference,"Saout, Lardeux & Saubion (2024)",IEEE Access Survey (No empirical benchmark),N/A (Survey),,Surveys OCR & VLM,No (Survey Paper)
+This Study (Measured),"Ours — Cond A Raw Base (TRAIN_FULL, LoRA=True)",SROIE Test Combined (n=347),NES Macro F1 / Strict F1,92.5,No (End-to-End VLM),Strict F1=78.93% | EM=78.89%
+This Study (Measured),"Ours — Cond C Spatial+LoRA (TRAIN_FULL, LoRA=True)",SROIE Test Combined (n=347),NES Macro F1 / Strict F1,96.4,No (End-to-End VLM),Strict F1=84.01% | EM=84.01%
+This Study (Measured),"Ours — Cond D Full Pipeline (TRAIN_FULL, LoRA=True)",SROIE Test Combined (n=347),NES Macro F1 / Strict F1,96.47,No (End-to-End VLM),Strict F1=84.08% | EM=84.08%
+This Study (Measured),"Ours — Cond A Raw Base (TRAIN_FULL, LoRA=True)",SROIE Stratified In-Sample (n=253),NES Macro F1 / Strict F1,94.37,No (End-to-End VLM),Strict F1=81.82% | EM=81.82%
+This Study (Measured),"Ours — Cond C Spatial+LoRA (TRAIN_FULL, LoRA=True)",SROIE Stratified In-Sample (n=253),NES Macro F1 / Strict F1,97.92,No (End-to-End VLM),Strict F1=87.45% | EM=87.45%
+This Study (Measured),"Ours — Cond D Full Pipeline (TRAIN_FULL, LoRA=True)",SROIE Stratified In-Sample (n=253),NES Macro F1 / Strict F1,98.02,No (End-to-End VLM),Strict F1=87.55% | EM=87.55%
+This Study (Measured),"Ours — Cond A Raw Base (TRAIN_FULL, LoRA=True)",SROIE Stratified Out-of-Sample (n=94),NES Macro F1 / Strict F1,87.47,No (End-to-End VLM),Strict F1=71.11% | EM=71.01%
+This Study (Measured),"Ours — Cond C Spatial+LoRA (TRAIN_FULL, LoRA=True)",SROIE Stratified Out-of-Sample (n=94),NES Macro F1 / Strict F1,92.29,No (End-to-End VLM),Strict F1=74.73% | EM=74.73%
+This Study (Measured),"Ours — Cond D Full Pipeline (TRAIN_FULL, LoRA=True)",SROIE Stratified Out-of-Sample (n=94),NES Macro F1 / Strict F1,92.29,No (End-to-End VLM),Strict F1=74.73% | EM=74.73%

@@ -1,0 +1,23 @@
+# Microsoft Office lock / temp files
+~$*
+*.tmp
+
+# Python & Jupyter cache
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Senior reference documents (not part of this research)
+full_book_fixed_v8.docx
+output/Final_Our_BLE_Conference_Paper_v31.pdf
+
+# Third-party copyrighted publisher PDFs (cited in References with DOI links)
+1-s2.0-S2667305323001102-main.pdf
+2510.15727v2.pdf
+An_Overview_of_Data_Extraction_From_Invoices.pdf
+End_to_End_Invoice_Processing_Application_Based_on_Key_Fields_Extraction.pdf
+s44163-026-01140-3.pdf

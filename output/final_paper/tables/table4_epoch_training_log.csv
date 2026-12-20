@@ -1,0 +1,5 @@
+Epoch,Duration_Min,Train_Loss,Val_Loss,Val_Macro_F1,Val_Macro_EM,Checkpoint_Status
+1,51.1,0.0909,0.0414,0.9896,0.9167,Initial Best
+2,49.7,0.0335,0.0365,0.9896,0.8958,Best Model Saved
+3,49.6,0.0154,0.0388,0.9896,0.8854,No Improvement
+4,49.5,0.0078,0.0431,0.9896,0.8854,Early Stopping Triggered

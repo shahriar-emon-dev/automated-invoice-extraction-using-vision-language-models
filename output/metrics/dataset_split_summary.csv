@@ -1,0 +1,5 @@
+Partition,Documents,Unique_Vendors,Share_Pct
+Train (PEFT LoRA SFT),532,198,54.68
+Validation (Early Stopping),94,53,9.66
+Test — In-Sample (Seen Vendors),253,66,26.0
+Test — Out-of-Sample (Unseen Long-Tail),94,79,9.66

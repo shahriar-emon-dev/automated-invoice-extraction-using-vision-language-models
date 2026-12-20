@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>Final Thesis Defense &amp; Viva Master Guide (EN + BN)</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 14mm 13mm 15mm 13mm;
+    @top-left { content: none; }
+    @top-right { content: "Final Thesis Defense Master Guide (EN + BN) • 20 Dec 2026"; font-family: 'Segoe UI', 'Nirmala UI', sans-serif; font-size: 7.5pt; color: #64748b; }
+    @bottom-left { content: "Emon Hossain, Md. Nasim Hossain, Lamia Akter • SMUCT CSE"; font-family: 'Segoe UI', 'Nirmala UI', sans-serif; font-size: 7.5pt; color: #64748b; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font-family: 'Segoe UI', 'Nirmala UI', sans-serif; font-size: 7.5pt; color: #475569; }
+  }
+  @page :first { @top-right { content: none; } }
+  body {
+    font-family: 'Segoe UI', 'Nirmala UI', Arial, sans-serif;
+    font-size: 9.0pt;
+    line-height: 1.48;
+    color: #1e293b;
+    margin: 0; padding: 0;
+    background: #ffffff;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 16pt 18pt;
+    border-radius: 6pt;
+    margin-bottom: 12pt;
+  }
+  .hero h1 { margin: 0 0 5pt 0; font-size: 16.5pt; line-height: 1.25; color: #fff; border: none; padding: 0; }
+  .hero .sub { font-size: 9.5pt; color: #cbd5e1; margin-bottom: 8pt; }
+  .hero-grid { display: flex; flex-wrap: wrap; gap: 8pt; font-size: 8.2pt; }
+  .hero-pill { background: rgba(255,255,255,0.14); padding: 3pt 8pt; border-radius: 4pt; }
+
+  h1.mod {
+    font-size: 13.5pt;
+    color: #0f172a;
+    border-bottom: 2.2pt solid #1d4ed8;
+    padding-bottom: 4pt;
+    margin: 16pt 0 8pt 0;
+    page-break-before: always;
+    page-break-after: avoid;
+  }
+  h1.mod.no-break { page-break-before: auto; }
+  h2 {
+    font-size: 11pt;
+    color: #1e3a8a;
+    margin: 11pt 0 5pt 0;
+    page-break-after: avoid;
+  }
+  p.intro { margin: 0 0 8pt 0; color: #334155; }
+
+  .card {
+    border: 0.7pt solid #cbd5e1;
+    border-left: 3.5pt solid #2563eb;
+    border-radius: 4pt;
+    padding: 6.5pt 9pt;
+    margin-bottom: 7pt;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+  .gloss-card { border-left-color: #0f172a; }
+  .eng-card { border-left-color: #059669; }
+  .qa-card { border-left-color: #1d4ed8; }
+  .trap-card { border-left-color: #dc2626; background: #fffafa; }
+  .card-head { margin-bottom: 4pt; font-size: 9.3pt; color: #0f172a; }
+  .full-form { color: #475569; font-weight: 600; font-size: 8.8pt; }
+  .fname { color: #64748b; font-size: 7.8pt; font-family: Consolas, monospace; }
+  .slide-pts { font-size: 8.5pt; color: #334155; background: #f8fafc; padding: 4pt 6pt; border-radius: 3pt; margin-bottom: 4pt; border: 0.5pt solid #e2e8f0; }
+
+  .en-box { font-size: 8.7pt; margin-bottom: 3.5pt; color: #1e293b; text-align: justify; }
+  .bn-box {
+    font-family: 'Nirmala UI', 'Segoe UI', sans-serif;
+    font-size: 8.7pt;
+    color: #0f172a;
+    background: #f0f9ff;
+    border-left: 2.5pt solid #0284c7;
+    padding: 4pt 6.5pt;
+    border-radius: 2pt;
+    line-height: 1.55;
+  }
+  .lang-tag {
+    display: inline-block;
+    font-size: 7.2pt;
+    font-weight: 700;
+    padding: 1pt 4.5pt;
+    border-radius: 2.5pt;
+    margin-right: 4pt;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .en-tag { background: #e2e8f0; color: #1e293b; }
+  .bn-tag { background: #0284c7; color: #ffffff; }
+
+  .badge {
+    display: inline-block;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 1.5pt 5pt;
+    border-radius: 3pt;
+    color: #ffffff;
+    margin-right: 4pt;
+  }
+  .badge-blue { background: #2563eb; }
+  .badge-navy { background: #0f172a; }
+  .badge-purple { background: #6d28d9; }
+
+  .fig-card {
+    border: 0.8pt solid #cbd5e1;
+    border-top: 3pt solid #6d28d9;
+    border-radius: 4pt;
+    padding: 7pt 9pt;
+    margin-bottom: 10pt;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+  .fig-img-wrap {
+    text-align: center;
+    margin: 5pt 0 6pt 0;
+    padding: 4pt;
+    background: #ffffff;
+    border: 0.5pt solid #e2e8f0;
+    border-radius: 3pt;
+  }
+  .fig-img-wrap img {
+    max-width: 100%;
+    max-height: 82mm;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 7.9pt;
+    margin: 6pt 0 8pt 0;
+    page-break-inside: avoid;
+  }
+  table.data th, table.data td {
+    border: 0.6pt solid #334155;
+    padding: 3.5pt 4.5pt;
+    text-align: left;
+    vertical-align: middle;
+  }
+  table.data th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+  table.data tr.hl td { background: #eff6ff; font-weight: 700; }
+
+  .check-box {
+    background: #ecfdf5;
+    border: 0.8pt solid #10b981;
+    border-radius: 4pt;
+    padding: 7pt 10pt;
+    margin-bottom: 10pt;
+    font-size: 8.6pt;
+  }
+  .check-box ul { margin: 4pt 0 0 0; padding-left: 16pt; }
+  .check-box li { margin-bottom: 2.5pt; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>FINAL THESIS DEFENSE &amp; VIVA MASTER HANDBOOK (EN + বাংলা)</h1>
+  <div class="sub">Automated Invoice Information Extraction Using Vision Language Models — Aligned 100% with Official Final Thesis Guidelines (20-Min Presentation + 10-Min Q&amp;A)</div>
+  <div class="hero-grid">
+    <div class="hero-pill">Authors: Emon Hossain, Md. Nasim Hossain, Lamia Akter</div>
+    <div class="hero-pill">Dept. of CSE, SMUCT, Dhaka</div>
+    <div class="hero-pill">Defense Date: 20 December 2026</div>
+    <div class="hero-pill">Verified Run: Kaggle TRAIN_FULL (n=347 Stratified SROIE v2)</div>
+  </div>
+</div>
+
+<div class="check-box">
+  <strong>Official Defense Guideline Quick Rules (From Thesis-Final-Guidelines PDF):</strong>
+  <ul>
+    <li><strong>Time Limit:</strong> Strictly <strong>20 minutes Presentation + 10 minutes Q&amp;A</strong> (16 slides below = exact 20-min pacing).</li>
+    <li><strong>9 Core Questions You Must Answer Clearly:</strong> (1) What problem? (2) Why necessary? (3) What proposed &amp; implemented? (4) What experiments? (5) Final results &amp; findings? (6) Contributions? (7) Remaining limitations? (8) Previous defense corrections? (9) Thesis &amp; paper status?</li>
+    <li><strong>Supporting Files Ready on Laptop:</strong> Final Thesis Book (<code>thesis_book_single_column_10pt.docx</code>), 8-Page Conference Paper (<code>conference_paper_final.pdf/.docx</code>), Kaggle Notebook, Epoch-2 LoRA Checkpoint, All CSV/JSON Outputs &amp; 14 Figures.</li>
+  </ul>
+</div>
+
+<h1 class="mod no-break">MODULE 1: 16-SLIDE PRESENTATION BLUEPRINT (EXACT 20-MINUTE PACING)</h1>
+<p class="intro">Every slide below maps directly to the 10 mandatory contents + Sections 3–9 of <em>Thesis-Final-Guidelines_261213_115925.pdf</em>. Put the concise bullets/figures from <strong>On Slide</strong> onto PowerPoint, speak the <strong>EN Speak</strong> pitch naturally, and use the <strong>বাংলায় গাইড</strong> box to understand and remember the core point effortlessly.</p>
+
+        <div class="card slide-card">
+          <div class="card-head"><span class="badge badge-blue">Slide 1</span> <strong>Title &amp; Team Overview (0.5 min)</strong></div>
+          <div class="slide-pts"><strong>On Slide:</strong> Title: Automated Invoice Information Extraction Using Vision Language Models | Authors: Emon Hossain, Md. Nasim Hossain, Lamia Akter | Dept. of CSE, Shanto-Mariam University of Creative Technology, Dhaka | Supervisor: [Insert Name] | Date: 20 Dec 2026.</div>
+          <div class="en-box"><span class="lang-tag en-tag">EN Speak</span> Good morning/afternoon respected panel members. Today we present our completed final thesis on automated invoice information extraction using an open-weight, OCR-free vision-language model wrapped in visual pre-processing and deterministic verification.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলায় গাইড</span> শুরুতেই প্রজেক্টের নাম, আমাদের তিনজনের নাম ও ডিপার্টমেন্ট পরিষ্কারভাবে বলুন। খুব দ্রুত (৩০ সেকেন্ডে) স্লাইড ১ শেষ করে মূল প্রবলেমে চলে যান।</div>
+        </div>
+        <div class="card slide-card">
+          <div class="card-head"><span class="badge badge-blue">Slide 2</span> <strong>1. Introduction: Problem Statement &amp; Motivation (1.5 min)</strong></div>
+          <div class="slide-pts"><strong>On Slide:</strong> Why this problem matters: (1) Billions of commercial bills still arrive as degraded thermal slips/scans; (2) Asymmetric financial risk (a single misread digit like $8.20→58.20 breaks accounting); (3) Classical OCR cascades fail irreversibly on faded print; (4) LayoutLM-family models collapse on unseen long-tail suppliers (vendor layout bias); (5) Cloud LLMs cost ~30s/page, leak private financial data, and emit unverified numbers.</div>
+          <div class="en-box"><span class="lang-tag en-tag">EN Speak</span> Manual invoice entry is slow and costly, while traditional OCR systems break whenever faded thermal ink drops a digit. Even deep layout transformers struggle when a new supplier appears, and cloud LLMs raise privacy and latency barriers. Our thesis solves all four pain points locally on a single commodity GPU.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলায় গাইড</span> প্যানেলকে প্রথমেই বোঝান আমরা এই রিসার্চ কেন করেছি: (১) কাগজের রিসিটে কালি ঝাপসা হলে পুরনো OCR ভুল করে আর সেটা ঠিক করতে পারে না, (২) নতুন দোকানের রিসিট এলে LayoutLM-এর মতো মডেলের অ্যাকুরেসি অনেক পড়ে যায়, (৩) ক্লাউড LLM (যেমন GPT/LlamaCloud) অনেক স্লো (৩০ সেকেন্ড) এবং কোম্পানির গোপন বিল বাইরের সার্ভারে পাঠানো নিরাপদ নয়।</div>
+        </div>
+        <div class="card slide-card">
+          <div class="card-head"><span class="badge badge-blue">Slide 3</span> <strong>1b. Research Questions, Hypotheses &amp; Final Objectives (1.5 min)</strong></div>
+          <div class="slide-pts"><strong>On Slide:</strong> MRQ: Can a 3-phase OCR-free LoRA VLM beat zero-shot VLMs and shrink vendor layout bias? | Hypotheses: H1 (Zero-shot spatial anchors), H2 (LoRA fine-tuning), H3 (Symbolic audit &amp; patch retry), H4 (Full pipeline end-to-end gain) | 4 Final Objectives: (1) Single-16GB-GPU OCR-free pipeline, (2) Leakage-free vendor-stratified benchmark, (3) Controlled 5-tier ablation + statistics, (4) Honest forensic verification &amp; error audit.</div>
+          <div class="en-box"><span class="lang-tag en-tag">EN Speak</span> We framed one main research question and four testable hypotheses so every stage of our pipeline—pre-processing, spatial anchoring, LoRA adaptation, and symbolic auditing—is proven experimentally rather than assumed.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলায় গাইড</span> এখানে স্পষ্ট করে বলুন আমরা অন্ধভাবে কোনো মডেল বানাইনি; চারটা নির্দিষ্ট হাইপোথিসিস (H1–H4) সেট করে প্রতিটি ধাপ আলাদা আলাদাভাবে টেস্ট করেছি যে কোনটা আসলেই কাজ করে আর কোনটা করে না।</div>
+        </div>
+        <div class="card slide-card">
+          <div class="card-head"><span class="badge badge-blue">Slide 4</span> <strong>2. Final Literature Review &amp; Research Gap (2.0 min)</strong></div>
+          <div class="slide-pts"><strong>On Slide:</strong> Compact Comparison Table of [1]–[5]: Krieger et al. [1] (17.4–43.0% unseen vendor drop), Yashwant et al. [2] (30 s/p cloud LLM, 5% math error), Saout et al. [3] (ETL survey noting missing verification), Arslan [4] (YOLOv5+Tesseract, 94.7% F1, 5.44% CER, Turkish keywords), Wang et al. [5] (InvoiceOCR, 82–85% paper, no VLM). | Clear Gap: No prior work unified guarded visual conditioning + spatial anchoring + 0.98% PEFT LoRA + safety-gated symbolic audit under a vendor-stratified OCR-free benchmark.</div>
+          <div class="en-box"><span class="lang-tag en-tag">EN Speak</span> Prior work excels in isolated areas—Arslan and Wang showed visual cleaning helps, Krieger exposed severe unseen-vendor bias, and Yashwant showed cloud LLMs handle layouts but are slow and unverified. None united OCR-free local adaptation with spatial anchoring and deterministic auditing.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলায় গাইড</span> আগের ৫টা মূল পেপারের সারমর্ম এক টেবিলে দেখিয়ে বলুন—কেউ শুধু OCR প্রি-প্রসেসিং করেছে, কেউ ক্লাউড LLM দিয়েছে যা স্লো ও আনভেরিফায়েড, আর কেউ ভেন্ডর বায়াস ধরলেও OCR-free সল্যুশন দেয়নি। এই ফাঁকা জায়গাটাই (Research Gap) আমাদের রিসার্চ পূরণ করেছে।</div>
+        </div>
+        <div class="card slide-card">
+          <div class="card-head"><span class="badge badge-blue">Slide 5</span> <strong>3. Complete Methodology — Overall 3-Phase Architecture (2.0 min)</strong></div>
+          <div class="slide-pts"><strong>On Slide:</strong> Show BIG Fig. 1 (methodology_wang_style.png): Raw Scan I_raw → Phase 1 Image Pre-processing (Φ_pre) → Phase 2 Multimodal VLM Pipeline (Φ_vlm: Method 1 Spatial Anchoring + Method 2 LoRA VLM) → Phase 3 Post-processing (Φ_post: Method 3 Symbolic Audit + Targeted Patch Re-Query + ISO 8601 JSON).</div>
+          <div class="en-box"><span class="lang-tag en-tag">EN Speak</span> This is our complete three-phase architecture. Phase 1 restores raw scan legibility, Phase 2 reads pixels directly without external OCR using spatial macro-anchors and a LoRA-adapted 3B VLM, and Phase 3 audits and standardizes every output deterministically.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলায় গাইড</span> আমাদের মূল methodology_wang_style.png ছবিটা বড় করে দেখান। বাম থেকে ডানে সহজ ৩ ধাপে বলুন: ধাপ ১ = ছবি পরিষ্কার করা, ধাপ ২ = কোনো OCR ছাড়াই সরাসরি VLM দিয়ে গুরুত্বপূর্ণ জায়গা (উপর-নিচ) জুম করে ডেটা পড়া, ধাপ ৩ = ডেটাগুলো ঠিক আছে কিনা রুল দিয়ে চেক করে ক্লিন JSON বানানো।</div>
+        </div>
+        <div class="card slide-card">
+          <div class="card-head"><span class="badge badge-blue">Slide 6</span> <strong>3b. Phase 1 Pre-Processing &amp; Phase 2 Method 1 Spatial Anchoring (2.0 min)</strong></div>
+          <div class="slide-pts"><strong>On Slide:</strong> Phase 1 Guards: Margin crop (≥15% area guard + 2.5% safety border), RGB preserved (no harsh binarization to ViT), CIELAB L*-channel CLAHE (clip=1.5, 8×8), Consensus Hough deskew (≥3 lines, σ_θ&lt;5°, 0.5°–12°). | Show BIG Fig. 2 (Single Receipt with Macro-ROI Anchors): Synchronized 3 views: V1 Full (768px), V2 Top 45% Header/Address (448px), V3 Bottom 55% Summary Totals (448px).</div>
+          <div class="en-box"><span class="lang-tag en-tag">EN Speak</span> Notice why we pass three synchronized views together rather than isolated single-field crops: V1 preserves full-document awareness so off-zone dates are never missed, while V2 and V3 magnify tiny header text and faded summary digits.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলায় গাইড</span> একটা সিঙ্গেল রিসিটের ছবি দেখিয়ে বলুন—রিসিটের চারপাশে সাদা ফাঁকা জায়গা থাকলে লেখা ছোট হয়ে যায়, তাই আগে বর্ডার কেটে কন্ট্রাস্ট ঠিক করি। তারপর VLM-কে একসাথে ৩টা ভিউ দিই: পুরো রিসিট + উপরের ৪৫% (নাম-ঠিকানা জুম) + নিচের ৫৫% (মোট টাকা জুম)।</div>
+        </div>
+        <div class="card slide-card">
+          <div class="card-head"><span class="badge badge-blue">Slide 7</span> <strong>3c. Phase 2 Method 2 (LoRA Fine-Tuning) &amp; Phase 3 Verification (2.0 min)</strong></div>
+          <div class="slide-pts"><strong>On Slide:</strong> Backbone: Qwen2.5-VL-3B-Instruct (Dynamic ViT + 2D M-RoPE, vision tower frozen). | LoRA: r=16, α=32, dropout=0.10 across 7 language projections = 37.15M trainable params (0.98% of 3.79B). | Assistant-only −100 loss masking + FP16/FP32 GradScaler + AdamW (1e-4) + Early Stopping (patience=2). | Phase 3: Calendar/Monetary/Completeness/Conservation rules (Eq. 5 unit-verified; 4-field SROIE transparent scope) + safety-gated single-retry visual patch re-query + ISO 8601 JSON.</div>
+          <div class="en-box"><span class="lang-tag en-tag">EN Speak</span> By freezing the vision tower and adapting less than 1% of parameters via LoRA with assistant-only loss masking, we trained on a single 14.56 GB Kaggle T4 GPU without overfitting. Phase 3 adds a zero-regression safety gate before emitting database-ready ISO 8601 JSON.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলায় গাইড</span> বলুন: পুরো ৩.৭৯ বিলিয়ন প্যারামিটার ট্রেন করলে বিশাল GPU লাগত ও ওভারফিটিং হতো। তাই LoRA দিয়ে মাত্র ০.৯৮% ওয়েট ট্রেন করেছি, এবং −100 মাস্কিং দিয়ে মডেলকে শুধু সঠিক JSON আউটপুটের ওপর ফোকাস করিয়েছি। শেষে Phase 3-এ রুল দিয়ে চেক করি, ভুল ধরলে ওই অংশটা ক্রপ করে একবার রি-চেক করি।</div>
+        </div>
+        <div class="card slide-card">
+          <div class="card-head"><span class="badge badge-blue">Slide 8</span> <strong>4. Complete Experimental Setup &amp; Protocol (1.5 min)</strong></div>
+          <div class="slide-pts"><strong>On Slide:</strong> ICDAR 2019 SROIE v2 (973 total): Leakage-free Krieger vendor stratification → 532 Train (198 vendors), 94 Val (53 vendors), 253 In-Sample Test (66 seen), 94 Out-of-Sample Test (79 unseen). | 5 Cumulative Tiers isolated via PEFT disable_adapter(): Cond A, Abl B0, Cond B, Cond C, Cond D. | Metrics &amp; Stats: NES Macro-F1 (τ=0.80), Strict EM, Doc Exact, CER, Total MAE/RMSE, ACPR, ΔF1 Gap, Bootstrap 95% CI (1,000×), McNemar &amp; Wilcoxon (α=0.05).</div>
+          <div class="en-box"><span class="lang-tag en-tag">EN Speak</span> To prevent vendor leakage, no unseen test supplier ever appeared during training. All zero-shot baselines ran through PEFT&#x27;s disable_adapter() context on the exact same base weights to guarantee fair comparison.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলায় গাইড</span> স্লাইডে দেখান আমাদের টেস্ট সেটে ২৫৩টা পরিচিত দোকান (In-Sample) আর ৯৪টা একদম অচেনা নতুন দোকান (Out-of-Sample) আলাদা রাখা হয়েছে যাতে মডেল মুখস্থ করে ভালো স্কোর না পায়। আর ৫টা ধাপে (Cond A থেকে D) স্টেপ-বাই-স্টেপ টেস্ট করেছি।</div>
+        </div>
+        <div class="card slide-card">
+          <div class="card-head"><span class="badge badge-blue">Slide 9</span> <strong>5a. Training Convergence &amp; Early Stopping Proof (1.0 min)</strong></div>
+          <div class="slide-pts"><strong>On Slide:</strong> Show Fig. 5 (Training &amp; Validation Curves): 4 epochs (200 min, 268 steps on Kaggle T4). Ep 1 Val Loss 0.0414 → Ep 2 Minimum Val Loss 0.0365 (Val F1 98.96%) → Ep 3 (0.0388) &amp; Ep 4 (0.0431) rising despite Train Loss dropping to 0.0078 → Early Stopping restored Best Epoch 2.</div>
+          <div class="en-box"><span class="lang-tag en-tag">EN Speak</span> This U-shaped validation curve proves why early stopping was essential: after Epoch 2, the adapter began memorizing training vendors. Restoring Epoch 2 preserved maximum generalization for unseen suppliers.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলায় গাইড</span> গ্রাফটা দেখিয়ে সহজভাবে বলুন: ২ নম্বর ইপকে আমাদের ভ্যালিডেশন লস সবচেয়ে কম ছিল (০.০৩৬৫)। ৩ ও ৪ ইপকে ট্রেনিং লস কমলেও ভ্যালিডেশন লস বাড়ছিল—মানে মডেল মুখস্থ (overfit) করা শুরু করেছিল। তাই Early Stopping অটোমেটিক ২য় ইপকের সেরা মডেলটা সেভ করে নিয়েছে।</div>
+        </div>
+        <div class="card slide-card">
+          <div class="card-head"><span class="badge badge-blue">Slide 10</span> <strong>5b. Master Five-Tier Ablation Results &amp; Key Discovery (2.0 min)</strong></div>
+          <div class="slide-pts"><strong>On Slide:</strong> Show Clean Table III (5 tiers): Cond A (92.50% F1, 4.51 RMSE) → Abl B0 (93.66% F1, 3.61 RMSE) → Cond B (91.79% F1, 49.41 RMSE — H1 Rejected, p=0.025!) → Cond C (96.40% F1, 0.73 RMSE — H2 Strongly Supported, p&lt;0.0001) → Cond D (96.47% F1, 98.02% In / 92.29% Out, 51.59% Doc Exact, 0.73 RMSE, 0.121 Out RMSE, 100% JSON, 11.12s — H4 Supported, p=0.00019).</div>
+          <div class="en-box"><span class="lang-tag en-tag">EN Speak</span> Our biggest scientific insight is Condition B: feeding multi-view crops to an unadapted VLM actually hurts accuracy and spikes RMSE to 49.41 because overlapping views confuse attention. Pairing those exact views with 0.98% LoRA reverses this completely, surging F1 to 96.47% and cutting RMSE by 98.5%.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলায় গাইড</span> এটাই আপনার প্রেজেন্টেশনের সবচেয়ে পাওয়ারফুল স্লাইড! গর্বের সাথে বলুন: আমরা একটা অপ্রত্যাশিত নেগেটিভ রেজাল্টও ধরেছি—LoRA ছাড়া শুধু ৩টা ছবি দিলে (Cond B) মডেল কনফিউজ হয়ে ভুল করে, কিন্তু LoRA দিয়ে ট্রেন করার পর (Cond C &amp; D) অ্যাকুরেসি ৯৬.৪৭%-এ উঠে যায় এবং টাকার ভুল (RMSE) ৯৮.৫% কমে যায়!</div>
+        </div>
+        <div class="card slide-card">
+          <div class="card-head"><span class="badge badge-blue">Slide 11</span> <strong>5c. Cross-Vendor Generalization &amp; Entity Breakdown (1.5 min)</strong></div>
+          <div class="slide-pts"><strong>On Slide:</strong> Show Fig. 7 left panel (In-Sample vs. Out-of-Sample) + Table IV (Entity F1/EM/CER): Layout Bias Gap ΔF1 compressed from 6.90% (Cond A) to 5.74% (Cond D). | Totals: 96.25% F1, 94.52% EM (Out RMSE 0.121!). Dates: 97.98% F1, 93.08% EM. Address: 96.25% F1, 61.10% EM (minor comma drift on 80-char strings). Company: 98.81% In vs. 86.17% Out (brand vs. legal name ambiguity).</div>
+          <div class="en-box"><span class="lang-tag en-tag">EN Speak</span> Monetary totals generalize almost losslessly to completely unseen vendors (0.121 RMSE), while address strict exact match is lower only because tiny punctuation differences occur on long multi-line addresses.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলায় গাইড</span> বার চার্ট আর টেবিল দেখিয়ে বলুন: নতুন অচেনা দোকানের ক্ষেত্রেও আমাদের মডেল মোট টাকা (Total) আর তারিখ (Date) প্রায় নিখুঁতভাবে বের করতে পেরেছে। শুধু ঠিকানা (Address) অনেক লম্বা হওয়ায় ১টা কমা মিস হলে Exact Match কমে, আর অচেনা দোকানে লোগো বনাম লিগ্যাল নামের জন্য Company-তে একটু গ্যাপ থাকে।</div>
+        </div>
+        <div class="card slide-card">
+          <div class="card-head"><span class="badge badge-blue">Slide 12</span> <strong>5d. Symbolic Audit, Error Taxonomy &amp; Real Receipt Cases (1.0 min)</strong></div>
+          <div class="slide-pts"><strong>On Slide:</strong> Show Fig. 11 (11-Class Error Taxonomy): Missing fields 2→0 (−100%), Cash/Subtotal confusion 4→2 (−50%), Vendor hallucinations 62→39 (−37.1%), Address drift 174→135 (−22.4%), Thermal fade errors 106→85 (−19.8%). | Phase 3 Audit: 99.83% specificity, 0 regressions, rescued X51006619704 (&#x27;10/2000&#x27;→&#x27;2016-01-11&#x27;), +0.018s latency. | Qualitative win: X51005433518 (&#x27;$8.20→58.20&#x27; fixed to &#x27;8.20&#x27;).</div>
+          <div class="en-box"><span class="lang-tag en-tag">EN Speak</span> Phase 3 achieved 99.83% specificity with zero regressions, rescuing a malformed date cleanly for 18 milliseconds overhead, while full-pipeline adaptation reduced every real structural and optical error class.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলায় গাইড</span> এরর চার্ট দেখিয়ে বলুন: নীল লম্বা বারটা (&#x27;Date Superficial Format&#x27;) কোনো ভুল নয়—ওটা আমাদের ISO 8601 (YYYY-MM-DD) ফরম্যাটিং! বাকি সব আসল এরর (মিসিং ফিল্ড, ভুল কোম্পানি, ঝাপসা কালি) বড় পরিমাণে কমেছে।</div>
+        </div>
+        <div class="card slide-card">
+          <div class="card-head"><span class="badge badge-blue">Slide 13</span> <strong>6. Fair Comparison with Existing / Baseline Methods (1.0 min)</strong></div>
+          <div class="slide-pts"><strong>On Slide:</strong> Show Unified Comparison Table: (1) vs. Krieger [1]: ΔF1 5.74% vs. 17.42%–43.0% (~3× smaller bias); (2) vs. Yashwant [2]: 11.12s offline vs. 30s closed cloud API (2.7× faster, 96.47% vs. 94%); (3) vs. Arslan [4] &amp; Wang [5]: 2.80% CER vs. 5.44% CER, 96.47% vs. 82–85% paper; (4) vs. Same-dataset SROIE OCR models [7]–[11]: 98.02% In-Sample OCR-free beats LayoutLM (95.24%), PICK (96.10%), TRIE (96.18%), LayoutLMv2 (97.81%). | Explicit Fair-Comparison Caveat: different datasets for [1],[2],[4],[5]; CPU speed advantage for Arslan.</div>
+          <div class="en-box"><span class="lang-tag en-tag">EN Speak</span> We explicitly separate same-dataset SROIE comparisons from cross-dataset trade-offs. On SROIE, our OCR-free model matches top external-OCR transformers on seen vendors while slashing unseen-vendor bias and running 2.7× faster offline than cloud LLMs.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলায় গাইড</span> খুব স্মার্টভাবে বলুন: আমরা জানি [1],[2],[4],[5]-এর ডেটাসেট আলাদা, তাই আমরা শুধু অন্ধভাবে স্কোর তুলনা করিনি—আমরা দেখিয়েছি Vendor Bias, CER, স্পিড, অফলাইন প্রাইভেসি, আর একই SROIE ডেটাসেটে OCR-ছাড়াই আমাদের মডেল কীভাবে আগের OCR ট্রান্সফরমারগুলোর সমান বা ভালো করেছে।</div>
+        </div>
+        <div class="card slide-card">
+          <div class="card-head"><span class="badge badge-blue">Slide 14</span> <strong>7 &amp; 8. Research Contributions &amp; Honest Limitations (1.0 min)</strong></div>
+          <div class="slide-pts"><strong>On Slide:</strong> Contributions: (1) Methodological: 3-phase OCR-free VLM + spatial anchoring + safety-gated audit; (2) Empirical: Negative zero-shot multi-view discovery + statistically proven LoRA turnaround; (3) Practical: Offline single-T4 privacy-preserving deployment (&gt;7,700 docs/day). | 4 Limitations: (1) SROIE 4-field GT lacks itemized/tax rows (Eq. 5 awaits CORD/B2B); (2) English/Malay thermal receipt scope; (3) Static ROI bands &amp; 11.12s T4 latency; (4) Unseen brand vs. legal name ambiguity.</div>
+          <div class="en-box"><span class="lang-tag en-tag">EN Speak</span> Being upfront about four boundaries—especially SROIE&#x27;s lack of itemized tax ground truth—keeps our claims strictly evidence-based and defines a clear roadmap for future work.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলায় গাইড</span> আপনার ৩টা মেইন কন্ট্রিবিউশন (মেথড, এক্সপেরিমেন্ট, প্র্যাকটিক্যাল ইউজ) বলুন, আর ৪টা লিমিটেশন সৎভাবে স্বীকার করুন—এক্সামিনাররা সৎ লিমিটেশন বললে অনেক খুশি হন এবং ট্র্যাপ প্রশ্ন করেন না!</div>
+        </div>
+        <div class="card slide-card">
+          <div class="card-head"><span class="badge badge-blue">Slide 15</span> <strong>9. Previous Defense Improvements, Thesis Book &amp; Publication Status (0.5 min)</strong></div>
+          <div class="slide-pts"><strong>On Slide:</strong> Corrections Addressed from Pre-Defense 1 &amp; 2: (1) Replaced naive random split with leakage-free Krieger vendor stratification; (2) Fixed zero-shot vs. FT fairness via PEFT disable_adapter(); (3) Added Bootstrap 95% CIs, McNemar/Wilcoxon tests, 3-panel CMs, &amp; 11-class error taxonomy; (4) Aligned manuscript 100% with actual 3-phase diagram &amp; verified /output logs. | Status: Complete 65-page Thesis Book (.docx) + 8-page IEEE Conference Paper (.docx/.pdf) ready; Target Submission: [Insert Target IEEE Conference / Journal Name, Planned for Submission].</div>
+          <div class="en-box"><span class="lang-tag en-tag">EN Speak</span> Following previous defense feedback, we enforced strict vendor-disjoint evaluation, added full non-parametric statistical testing, and finalized both our complete thesis monograph and an IEEE-formatted manuscript prepared for submission.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলায় গাইড</span> গাইডলাইনের সেকশন ৫ ও ৬ অনুযায়ী এই স্লাইডটা মাস্ট! এখানে বলুন আগের প্রি-ডিফেন্সের ফিডব্যাক অনুযায়ী কীভাবে ভেন্ডর লিকেজ বন্ধ করেছি, স্ট্যাটিসটিক্যাল টেস্ট যোগ করেছি, এবং আমাদের থিসিস বই ও IEEE কনফারেন্স পেপার এখন সাবমিশনের জন্য প্রস্তুত।</div>
+        </div>
+        <div class="card slide-card">
+          <div class="card-head"><span class="badge badge-blue">Slide 16</span> <strong>10. Final Conclusion, Future Work &amp; Ready Supporting Materials (1.0 min)</strong></div>
+          <div class="slide-pts"><strong>On Slide:</strong> Conclusion: All objectives &amp; MRQ addressed (H2 &amp; H4 strongly supported; H1 honestly rejected; H3 specificity proven). | Future Work: (1) Itemized line/tax extraction on CORD &amp; B2B VAT invoices to activate Eq. (5) live; (2) Learned dynamic ROI proposals; (3) 4-bit vLLM serving + confidence-gated routing (&lt;3s/page); (4) Multilingual (Bengali/Arabic) &amp; vendor-registry disambiguation. | Ready on Laptop: Final Thesis Book, Conference Paper, Kaggle Notebook, Trained LoRA Checkpoint, All CSV/JSON Outputs &amp; Figures.</div>
+          <div class="en-box"><span class="lang-tag en-tag">EN Speak</span> In summary, combining guarded visual conditioning, spatially anchored 0.98% LoRA adaptation, and deterministic verification produces an accurate, private, and reproducible invoice intelligence pipeline. Thank you—we welcome your questions.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলায় গাইড</span> শেষ স্লাইডে মূল অর্জন ২ লাইনে সামারি করুন, ৪টা ফিউচার ওয়ার্ক বলুন, আর জানিয়ে দিন যে প্যানেলে দেখানোর জন্য কোড, থিসিস বই, কনফারেন্স পেপার এবং সব রেজাল্ট ফাইল আপনার ল্যাপটপে রেডি আছে। ধন্যবাদ দিয়ে Q&amp;A শুরু করুন!</div>
+        </div>
+
+<h1 class="mod">MODULE 2: COMPLETE A-TO-Z TECHNICAL GLOSSARY &amp; CONCEPT BIBLE (32 TERMS)</h1>
+<p class="intro">Examiners frequently test fundamental definitions (e.g., <em>"What is the full form of OCR or ICDAR?"</em>, <em>"Why CIELAB CLAHE?"</em>, <em>"What does −100 loss masking do?"</em>). Every single acronym and technical concept across your thesis is defined below in simple English followed immediately by clear Bengali.</p>
+
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">01</span> <strong>OCR</strong> <span class="full-form">— Optical Character Recognition</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Software (such as Tesseract or PaddleOCR) that detects text regions in an image and converts printed pixels into raw text characters. Traditional pipelines run OCR first and then parse the text—so if OCR misreads a faded digit, downstream parsers cannot recover (cascade error). Our system is OCR-Free.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> OCR হলো এমন সফটওয়্যার যা ছবি থেকে লেখা পড়ে টেক্সটে রূপান্তর করে। পুরনো সিস্টেমে আগে OCR দিয়ে লেখা বের করে তারপর ইনভয়েস পার্স করা হতো। কিন্তু রিসিটের কালি ঝাপসা হয়ে OCR যদি &#x27;6&#x27;-কে &#x27;8&#x27; পড়ে ফেলে, পরের ধাপ আর ছবিটা দেখতে পায় না—ভুলটা থেকেই যায়। আমাদের সিস্টেম OCR-Free, মানে সরাসরি ছবি দেখে ডেটা বের করে।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">02</span> <strong>ICDAR</strong> <span class="full-form">— International Conference on Document Analysis and Recognition</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> The flagship international IEEE/IAPR conference for document AI, OCR, and receipt understanding. It hosted the official 2019 SROIE competition.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> ডকুমেন্ট অ্যানালাইসিস ও OCR রিসার্চের বিশ্বের সবচেয়ে বিখ্যাত আন্তর্জাতিক কনফারেন্স। আমাদের ব্যবহৃত SROIE ডেটাসেটটি এই কনফারেন্সের ২০১৯ সালের অফিশিয়াল কম্পিটিশন থেকে নেওয়া।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">03</span> <strong>SROIE v2</strong> <span class="full-form">— Scanned Receipts OCR and Information Extraction (Version 2)</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> The public ICDAR 2019 benchmark dataset of 973 scanned retail receipts (626 official train, 347 official test) annotated with four key fields: company, date, address, and total.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> ICDAR 2019-এর পাবলিক রিসিট ডেটাসেট। এতে মোট ৯৭৩টি স্ক্যান করা দোকানের রিসিট আছে (৬২৬টি ট্রেনিং, ৩৪৭টি টেস্ট) এবং ৪টা ফিল্ডের সঠিক উত্তর (Ground Truth) দেওয়া আছে: কোম্পানির নাম, তারিখ, ঠিকানা এবং মোট টাকা।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">04</span> <strong>VLM vs. LLM</strong> <span class="full-form">— Vision-Language Model vs. Large Language Model</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> An LLM processes only text tokens (requiring OCR first). A VLM (like Qwen2.5-VL) combines a Vision Encoder (ViT) with a Language Decoder so it reads raw image pixels and text instructions jointly to output structured JSON directly.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> LLM শুধু লেখা (text) বুঝতে পারে, ছবি দেখতে পারে না। আর VLM (যেমন আমাদের Qwen2.5-VL)-এর চোখ (Vision Encoder) আর মস্তিষ্ক (Language Model) দুটোই আছে—তাই এটি সরাসরি রিসিটের ছবি দেখে এবং নির্দেশ বুঝে সরাসরি JSON আউটপুট দিতে পারে।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">05</span> <strong>Qwen2.5-VL-3B-Instruct</strong> <span class="full-form">— Alibaba Qwen 2.5 Vision-Language 3-Billion Instruction Model</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Our primary open-weight 3.79B-parameter VLM chosen because it fits cleanly on a single 16 GB GPU, supports native dynamic image resolution without aspect-ratio distortion, and excels at document text reading.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> আমাদের প্রাইমারি ওপেন-সোর্স VLM মডেল (৩.৭৯ বিলিয়ন প্যারামিটার)। এটা বেছে নেওয়ার ৩টা বড় কারণ: (১) একটা ফ্রি ১৬ জিবি Kaggle T4 GPU-তে সুন্দরভাবে চলে, (২) লম্বা রিসিটকে চ্যাপ্টা না করে আসল অনুপাতে পড়তে পারে, (৩) ডকুমেন্ট পড়ার দারুণ প্রি-ট্রেইনড ক্ষমতা আছে।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">06</span> <strong>Qwen3-VL-4B-Instruct</strong> <span class="full-form">— Secondary Isolated Qualitative Reference Model (4.44B)</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> A newer 4.44B open-weight VLM tested strictly in isolation on 5 sample receipts (via AutoModelForImageTextToText after offloading the primary model) as an external sanity check—never mixed into primary 347-receipt tables.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> এটি নতুন ৪.৪৪ বিলিয়ন প্যারামিটারের আরেকটি মডেল যা আমরা শুধু আলাদাভাবে ৫টি স্যাম্পল রিসিটে জিরো-শট ক্রস-চেক হিসেবে চালিয়েছি। প্রাইমারি ৩৪৭ রিসিটের মেইন রেজাল্টের সাথে এটিকে কখনোই মেশানো হয়নি।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">07</span> <strong>Dynamic ViT &amp; 2D M-RoPE</strong> <span class="full-form">— Dynamic-Resolution Vision Transformer &amp; Multimodal 2D Rotary Position Embeddings</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Qwen2.5-VL slices images into 14×14 pixel patches (merged 2×2 to 28px tokens) at native aspect ratio instead of forcing a square resize, while 2D M-RoPE encodes exact vertical (row) and horizontal (column) coordinates inside self-attention.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> পুরনো মডেলগুলো লম্বা রিসিটকে জোর করে বর্গাকার (square) করে ফেলত, ফলে লেখা চ্যাপ্টা হয়ে যেত। Qwen2.5-VL-এর Dynamic ViT রিসিটের আসল লম্বা আকার ঠিক রাখে, আর 2D M-RoPE মডেলকে বুঝতে সাহায্য করে কোন লেখাটা উপরে, নিচে, বামে নাকি ডানে আছে।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">08</span> <strong>KIE &amp; NER</strong> <span class="full-form">— Key Information Extraction &amp; Named Entity Recognition</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> NER labels entity spans inside 1D text sequences; KIE extracts structured key-value fields (company, date, address, total) from 2D visually rich documents like invoices.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> NER সাধারণ ১-ডাইমেনশনাল টেক্সট থেকে নাম/তারিখ বের করে, আর KIE হলো ইনভয়েস বা রিসিটের মতো ২-ডাইমেনশনাল ছবি থেকে নির্দিষ্ট ৪টা কী-ভ্যালু ফিল্ড (কোম্পানি, তারিখ, ঠিকানা, মোট টাকা) বের করে আনা।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">09</span> <strong>PEFT &amp; LoRA</strong> <span class="full-form">— Parameter-Efficient Fine-Tuning &amp; Low-Rank Adaptation</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Instead of updating all 3.79B weights (which needs &gt;60 GB VRAM and overfits), LoRA freezes pretrained weights W₀ and injects tiny trainable rank-r matrices ΔW = (α/r)·BA. With r=16, α=32, dropout=0.10 across 7 language projections, we train only 37.15M weights (0.98%).</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> পুরো ৩.৭৯ বিলিয়ন ওয়েট ট্রেন করতে গেলে ৬০ জিবি+ GPU লাগত এবং ৫৩২টা রিসিটে মডেল মুখস্থ হয়ে যেত। LoRA মূল ওয়েটগুলো ফ্রিজ (লক) রেখে পাশে মাত্র ০.৯৮% ছোট অ্যাডাপ্টার ওয়েট (r=16, α=32) বসিয়ে শুধু সেগুলোকে ট্রেন করে—এতে মেমোরি কম লাগে, ওভারফিটিং কমে এবং অ্যাকুরেসি অনেক বাড়ে।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">10</span> <strong>7 LoRA Target Modules</strong> <span class="full-form">— q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> All four self-attention projections (Query, Key, Value, Output) plus all three SwiGLU MLP feed-forward projections inside Qwen2.5-VL&#x27;s language decoder layers—while keeping the entire Vision Encoder frozen.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> মডেলের ভাষা বোঝার অংশের (Language Decoder) Attention-এর ৪টি এবং MLP-এর ৩টি—মোট ৭টি লেয়ারে LoRA বসানো হয়েছে। আর চোখ বা Vision Encoder পুরোপুরি ফ্রিজ রাখা হয়েছে যাতে আগে থেকে শেখা অক্ষর চেনার দক্ষতা নষ্ট না হয়।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">11</span> <strong>SFT &amp; −100 Loss Masking</strong> <span class="full-form">— Supervised Fine-Tuning with Assistant-Only Cross-Entropy Masking</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> During training, PyTorch&#x27;s ignore_index (−100) masks out system prompt tokens, user instruction tokens, and vision patch tokens so cross-entropy loss backpropagates ONLY on the target assistant JSON answer tokens.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> ট্রেনিংয়ের সময় আমরা মডেলকে ইনপুট হিসেবে ছবি + বড় নির্দেশনা (prompt) দিই, আর আউটপুটে JSON উত্তর চাই। −100 মাস্কিং ব্যবহার করলে মডেল শুধু JSON উত্তরের ভুল থেকেই শিখবে—অযথা আমাদের লেখা prompt মুখস্থ করে সময় ও ক্ষমতা নষ্ট করবে না।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">12</span> <strong>FP16 + FP32 Master + GradScaler</strong> <span class="full-form">— Mixed-Precision Training on NVIDIA Tesla T4 (Compute Capability 7.5)</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Tesla T4 lacks native BF16 hardware. Holding frozen base weights in FP16 (~7.5 GB) while keeping LoRA weights and AdamW moments in FP32 (~0.6 GB) with PyTorch GradScaler prevents both GPU Out-of-Memory and FP16 NaN gradient underflow.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> Kaggle-এর Tesla T4 GPU-তে BF16 সাপোর্ট নেই, আর শুধু FP16-এ ট্রেন করলে ছোট গ্রেডিয়েন্ট ০ হয়ে NaN ক্র্যাশ করে। তাই মূল ফ্রোজেন মডেল FP16-এ আর আমাদের ছোট LoRA ওয়েটগুলো FP32-তে রেখে GradScaler ব্যবহার করেছি—ফলে ১৪.৫৬ জিবি VRAM-এর ভেতরেই কোনো ক্র্যাশ ছাড়া ট্রেনিং চলেছে।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">13</span> <strong>Gradient Checkpointing &amp; Accumulation</strong> <span class="full-form">— Memory-Saving Backpropagation &amp; Effective Batch Size = 8 (1×8)</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Gradient checkpointing discards intermediate activations during forward pass and recomputes them during backward pass to save VRAM. Accumulating gradients across 8 micro-batches of size 1 simulates batch size 8 stably within 14.56 GB.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> ১৪.৫৬ জিবি GPU-তে একসাথে ৮টা ৩-ভিউ রিসিট ঢোকালে মেমোরি ফুল (OOM) হয়ে যায়। তাই একবারে ১টা করে রিসিট প্রসেস করে ৮টার গ্রেডিয়েন্ট জমিয়ে একবারে ওয়েট আপডেট করেছি (Effective Batch Size = 8), আর Gradient Checkpointing চালু করে মেমোরি আরও বাঁচিয়েছি।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">14</span> <strong>AdamW &amp; Cosine Warmup</strong> <span class="full-form">— Decoupled Weight Decay Optimizer (lr=1e−4, wd=0.05) + 10% Warmup</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> AdamW decouples weight decay (0.05) from momentum for stronger regularization. Learning rate ramps linearly for the first 10% of steps (warmup) to avoid early instability, then decays smoothly along a cosine curve.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> AdamW হলো আধুনিক অপটিমাইজার যা ওয়েটগুলোকে অতিরিক্ত বড় হতে দেয় না। প্রথম ১০% স্টেপে লার্নিং রেট ধীরে ধীরে বাড়িয়ে (Warmup) শুরুতে ট্রেনিং স্থিতিশীল রাখা হয়, তারপর কসাইন কার্ভের মতো ধীরে ধীরে কমিয়ে মডেলকে সূক্ষ্মভাবে টিউন করা হয়।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">15</span> <strong>Early Stopping (Patience = 2)</strong> <span class="full-form">— Validation-Guided Overfitting Prevention</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> After every epoch we evaluate loss on 94 held-out validation receipts. If validation loss does not improve for 2 consecutive epochs (Ep 3: 0.0388, Ep 4: 0.0431 vs. Ep 2: 0.0365), training halts and restores the best Epoch 2 checkpoint.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> প্রতি ইপক শেষে ৯৪টা ভ্যালিডেশন রিসিটে লস চেক করা হয়। ২য় ইপকে লস সবচেয়ে কম (০.০৩৬৫) পাওয়ার পর ৩য় ও ৪র্থ ইপকে লস বাড়তে থাকায় (পরপর ২ বার উন্নতি না হওয়ায়) ট্রেনিং অটোমেটিক থেমে যায় এবং ২য় ইপকের সেরা ওয়েট লোড হয়।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">16</span> <strong>Foreground Margin Bounding</strong> <span class="full-form">— Guarded Content Cropping (≥15% Area Guard + 2.5% Padding)</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Removes dead white flatbed scanner borders around narrow receipts so resizing preserves pixel height on printed digits. Activates only if ink covers ≥15% of raw area and retains a 2.5% border to prevent edge clipping.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> স্ক্যান করা রিসিটের চারপাশে প্রচুর সাদা ফাঁকা জায়গা থাকে। সেগুলো কেটে ফেললে রিসিটের মূল লেখাগুলো মডেলের চোখে বড় ও স্পষ্ট দেখায়। তবে খুব হালকা রিসিটের লেখা যেন ভুলে না কাটে, তাই অন্তত ১৫% কালি থাকতে হবে এবং চারপাশে ২.৫% সেফটি বর্ডার রাখা হয়েছে।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">17</span> <strong>CIELAB CLAHE</strong> <span class="full-form">— Contrast Limited Adaptive Histogram Equalization on L* Lightness Channel</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Converts RGB to perceptual CIELAB (L*, a*, b*) and enhances local contrast strictly on lightness L* (clip=1.5, 8×8 tiles) before returning to RGB—brightening faded thermal digits without color distortion or harsh binary noise.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> থার্মাল রিসিটের নিচের দিকের কালি প্রায়ই ঝাপসা থাকে। পুরো ছবিকে সাদাকালো (binary) করলে চিকন অক্ষর ভেঙে যায়। তাই CIELAB কালার স্পেসের শুধু আলোর চ্যানেলে (L*) হালকা CLAHE (clip=1.5) চালিয়ে ঝাপসা লেখা স্পষ্ট করেছি, কিন্তু ছবির ন্যাচারাল রং ও মসৃণতা নষ্ট করিনি।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">18</span> <strong>Consensus Hough Deskew</strong> <span class="full-form">— Guarded Skew Rectification (≥3 Lines, σ_θ &lt; 5°, 0.5°–12°)</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Detects near-horizontal text lines (|θ|≤15°) via Probabilistic Hough Transform and rotates by median angle −θ̃ ONLY when ≥3 lines agree tightly (std &lt; 5°) inside 0.5°–12°, preventing false rotation on tilted logos or stamps.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> বাঁকা রিসিট সোজা করতে গিয়ে অনেক সময় তেরছা সিল বা লোগো দেখে সাধারণ অ্যালগরিদম ছবিকে উল্টাপাল্টা ঘুরিয়ে দেয়। আমাদের সিস্টেমে কমপক্ষে ৩টি আনুভূমিক লাইন একমত হলে (বিচ্যুতি ৫°-এর কম) এবং কোণ ০.৫° থেকে ১২°-এর মধ্যে থাকলেই কেবল সোজা করা হয়।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">19</span> <strong>Spatial Macro-ROI Anchoring</strong> <span class="full-form">— Synchronized 3-View Global–Local Tuple [V1, V2, V3]</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Method 1 passes three aligned images together in one pass: V1 full pre-processed receipt (≤768px), V2 top 45% Header/Address ROI (≤448px), and V3 bottom 55% Summary Totals ROI (≤448px).</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> এটি আমাদের Method 1। মডেলকে শুধু একটা ছবি না দিয়ে একসাথে ৩টা ভিউ দিই: V1 পুরো রিসিট (সব কনটেক্সট বোঝার জন্য), V2 উপরের ৪৫% (কোম্পানির নাম ও ঠিকানা জুম করে দেখার জন্য), আর V3 নিচের ৫৫% (মোট টাকা ও ট্যাক্স জুম করে দেখার জন্য)।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">20</span> <strong>Greedy Decoding &amp; 3-Tier JSON Parser</strong> <span class="full-form">— Deterministic Generation (do_sample=False) + Schema Extraction</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Greedy decoding picks the highest-probability token at every step so repeated runs produce identical, reproducible outputs. A 3-tier parser tests direct json.loads(), strips markdown fences if needed, and validates all 4 required keys (100% JSON validity).</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> do_sample=False মানে র‍্যান্ডমনেস শূন্য—একই ছবি যতবারই দিন, মডেল হুবহু একই উত্তর দেবে (রিপ্রোডিউসিবিলিটি নিশ্চিত)। আর ৩-ধাপের পার্সার নিশ্চিত করে যে আউটপুট ১০০% নিখুঁত JSON ফরম্যাটে আছে।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">21</span> <strong>Symbolic Arithmetic Audit (Method 3)</strong> <span class="full-form">— Deterministic Label-Free Output Verification &amp; Conservation Laws</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Checks candidate JSON without test ground truth: valid Gregorian date (1990–2030, rejecting registration IDs), positive retail total (0.01–100k), non-empty company/address, and 3 conservation equations (|Q·P−T|≤0.05, |∑T−Sub|≤0.05, |Sub+Tax−Disc−Tot|≤0.05; unit-verified &amp; marked N/A on 4-field SROIE).</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> এটি আমাদের Method 3—কোনো সঠিক উত্তর (GT) না দেখেই রুল দিয়ে আউটপুট চেক করে: তারিখ আসল ক্যালেন্ডারের কিনা, টাকা পজিটিভ সংখ্যা কিনা, আর লাইন-আইটেম/ট্যাক্স থাকলে যোগফল মেলে কিনা। SROIE-তে শুধু ৪টা ফিল্ড থাকায় যোগফলের সূত্রটা কোডে ইউনিট-টেস্টেড আছে, তবে SROIE রানে সৎভাবে N/A লগ করা হয়েছে।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">22</span> <strong>Targeted Visual Patch Re-Query &amp; Safety Gate</strong> <span class="full-form">— Single-Retry Closed-Loop Self-Correction (max_retries=1)</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> If Method 3 flags an invalid field, Phase 3 crops that field&#x27;s zone and re-queries the model once greedily. The safety gate commits the new value ONLY if it passes every audit rule—guaranteeing zero regressions (rescued receipt X51006619704).</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> Method 3 কোনো ফিল্ডে ভুল ধরলে পুরো রিসিট আবার না চালিয়ে শুধু ওই ফিল্ডের জায়গাটা ক্রপ করে মডেলকে একবার জিজ্ঞেস করা হয়। নতুন উত্তরটা সব রুল পাস করলেই কেবল সেভ হয় (Safety Gate)—ফলে আগে ঠিক থাকা কোনো উত্তর কখনো নষ্ট হয় না।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">23</span> <strong>ISO 8601 Formatting</strong> <span class="full-form">— Canonical Date Standardization (YYYY-MM-DD)</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Converts messy regional receipt dates (&#x27;11-01-16&#x27;, &#x27;18/01/2018&#x27;, &#x27;05 JUN 2018&#x27;) into one database-ready standard &#x27;YYYY-MM-DD&#x27; for direct ERP ingestion.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> রিসিটে তারিখ একেক দোকানে একেক রকম থাকে (যেমন 11-01-16 বা 18/01/2018)। ERP ডাটাবেসে ঢোকানোর জন্য Phase 3 সব তারিখকে আন্তর্জাতিক স্ট্যান্ডার্ড YYYY-MM-DD ফরম্যাটে সাজিয়ে দেয়।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">24</span> <strong>Vendor Stratification &amp; Layout Bias Gap (ΔF1)</strong> <span class="full-form">— Krieger et al. [1] Leakage-Free Protocol: ΔF1 = F1_in − F1_out</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Groups receipts by canonical vendor name so test splits separate recurring seen merchants (253 In-Sample) from completely unseen long-tail merchants (94 Out-of-Sample). ΔF1 measures how much accuracy drops on unseen templates.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> সাধারণ র‍্যান্ডম স্প্লিটে একই দোকানের রিসিট ট্রেনিং আর টেস্ট দুটোতেই পড়ে যায়, ফলে মডেল মুখস্থ করে ভালো নম্বর পায়। আমরা Krieger [1]-এর নিয়ম মেনে পরিচিত দোকান (২৫৩) আর একদম অচেনা নতুন দোকান (৯৪) আলাদা করেছি। এই দুইয়ের F1-এর পার্থক্যই হলো Layout Bias Gap (ΔF1)—এটা যত কম, মডেল তত ভালো জেনারেলাইজ করে।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">25</span> <strong>disable_adapter() Isolation</strong> <span class="full-form">— PEFT Context Manager for Bit-Identical Baseline Evaluation</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Evaluates zero-shot Cond A, Abl B0, and Cond B by temporarily toggling LoRA weights off inside the exact loaded FP16 backbone rather than reloading a second model—eliminating floating-point drift.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> বেসলাইন (Cond A, B0, B) আর ফাইন-টিউনড মডেল (Cond C, D) তুলনা করার সময় আলাদা করে মডেল লোড করলে সূক্ষ্ম ফ্লোটিং-পয়েন্ট পার্থক্য হতে পারে। PEFT-এর disable_adapter() দিয়ে একই লোড করা মডেলের LoRA সুইচ অফ করে বেসলাইন মাপা হয়েছে—তাই তুলনা ১০০% নিরপেক্ষ।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">26</span> <strong>NES Macro-F1 (τ = 0.80)</strong> <span class="full-form">— Normalized Edit Similarity Thresholded Macro-F1</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Computes NES = 1 − Levenshtein(pred, gt) / max(|pred|, |gt|). A field counts as correct if NES ≥ 0.80, macro-averaged equally across all 4 entities so minor punctuation slips don&#x27;t mask accurate readings.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> মডেলের উত্তর আর সঠিক উত্তরের মধ্যে অক্ষরের মিল কতটুকু (০ থেকে ১) তা মাপে NES। ৮০% বা তার বেশি মিল (τ=0.80) থাকলে সেটি সঠিক ধরে ৪টা ফিল্ডের গড় F1 বের করা হয়।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">27</span> <strong>Strict EM vs. Document Exact</strong> <span class="full-form">— Field-Level Exact Match vs. All-4-Fields Straight-Through Accuracy</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Strict EM requires 100% character-for-character equality after symmetric normalization on one field (84.08% in Cond D). Document Exact requires ALL 4 fields on a receipt to be 100% exact simultaneously (51.59% overall, 59.68% In-Sample).</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> Strict EM মানে একটা ফিল্ডে একটি অক্ষরও ভুল হওয়া যাবে না (আমাদের ৮৪.০৮%)। আর Document Exact মানে একটা রিসিটের ৪টা ফিল্ডই (কোম্পানি, তারিখ, ঠিকানা, টাকা) একসাথে ১০০% নির্ভুল হওয়া (৫১.৫৯%)—যা অটোমেটিক ERP-তে কোনো মানুষ ছাড়াই এন্ট্রি হতে পারবে।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">28</span> <strong>CER &amp; WER</strong> <span class="full-form">— Character Error Rate &amp; Word Error Rate</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Normalized edit distance divided by ground-truth length at the character (CER: 0.0639 → 0.0280) and word (WER) levels—measuring fine-grained optical reading precision.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> প্রতি ১০০টি অক্ষরে (CER) বা শব্দে (WER) মডেল কয়টি ভুল করছে তা মাপে। আমাদের পাইপলাইনে CER ০.০৬৩৯ থেকে কমে ০.০২৮০ হয়েছে (৫৬% এরর কমেছে)।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">29</span> <strong>Total MAE vs. RMSE</strong> <span class="full-form">— Mean Absolute Error vs. Root Mean Squared Error (Monetary Totals)</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> MAE averages currency error linearly (0.537 → 0.080), while RMSE squares errors before averaging (4.509 → 0.730; Cond B spiked to 49.41!), acting as a strict alarm for rare catastrophic accounting outliers.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> MAE গড় টাকার ভুল দেখায়, আর RMSE বড় ভুলকে বর্গ (square) করে অনেক বড় করে দেখায়। তাই Cond B-তে যখন মডেল ভুল করে ফোন/GST নম্বরকে টাকা ধরে ফেলেছিল, RMSE ৪৯.৪১-এ উঠে সাথে সাথেই বিপদটা ধরিয়ে দিয়েছিল! আর Cond D-তে তা কমে ০.৭৩০ (নতুন দোকানে মাত্র ০.১২১) হয়েছে।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">30</span> <strong>ACPR</strong> <span class="full-form">— Arithmetic Consistency Pass Rate</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Percentage of receipts passing all active Phase 3 Method 3 validation rules without accessing test ground truth (99.42% combined, 100.00% on unseen Out-of-Sample receipts).</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> টেস্টের সঠিক উত্তর না দেখেই আমাদের রুল-বেসড অডিটে কত শতাংশ রিসিট ভ্যালিড হিসেবে পাস করেছে। Cond D-তে এটি ৯৯.৪২% এবং অচেনা দোকানে ১০০%।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">31</span> <strong>Bootstrap 95% CI</strong> <span class="full-form">— Non-Parametric 1,000-Resample Confidence Interval</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Resamples the 347 test receipts with replacement 1,000 times to compute an empirical 95% uncertainty band without assuming Gaussian normality. Cond D [0.9546, 0.9741] does not overlap Cond A [0.9105, 0.9395] at all.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> ৩৪৭টা রিসিটকে ১,০০০ বার র‍্যান্ডমলি রিস্যাম্পল করে আমরা রেজাল্টের ৯৫% কনফিডেন্স ইন্টারভাল বের করেছি। আমাদের Cond D-এর রেঞ্জ [0.9546, 0.9741] আর বেসলাইন Cond A [0.9105, 0.9395] একদমই ওভারল্যাপ করে না—মানে উন্নতিটা কাকতালীয় নয়, শতভাগ প্রমাণিত।</div>
+        </div>
+        <div class="card gloss-card">
+          <div class="card-head"><span class="badge badge-navy">32</span> <strong>McNemar &amp; Wilcoxon Tests</strong> <span class="full-form">— Paired Non-Parametric Hypothesis Tests (α = 0.05)</span></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> McNemar tests paired binary document exactness using discordant pairs (b wins vs. c losses: Cond D vs. A = 62 vs. 26, p=0.00019). Wilcoxon signed-rank tests paired continuous per-document NES differences (p &lt; 0.0001).</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> একই ৩৪৭টা রিসিটের ওপর দুটো মডেলের তুলনা করতে Paired টেস্ট লাগে। McNemar দেখে কয়টা রিসিট আগে ভুল ছিল এখন ঠিক হলো (৬২টা) বনাম আগে ঠিক ছিল এখন ভুল হলো (২৬টা)—p=0.00019 মানে স্ট্যাটিসটিক্যালি খুবই সিগনিফিক্যান্ট! আর Wilcoxon প্রতিটি রিসিটের কনটিনিউয়াস সিমিলারিটি স্কোরের পার্থক্য টেস্ট করে।</div>
+        </div>
+
+<h1 class="mod">MODULE 3: MODEL FINE-TUNING &amp; REAL ENGINEERING PROBLEMS SOLVED</h1>
+<p class="intro">Panels love asking <em>"What real problems did you face while training and running experiments, and how did you solve them?"</em> Memorize these five genuine engineering stories from our Kaggle T4 execution.</p>
+
+        <div class="card eng-card">
+          <div class="card-head"><strong>1. How We Fine-Tuned Qwen2.5-VL-3B-Instruct (Step-by-Step)</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> We formatted each of the 532 vendor-stratified training receipts as a 3-image multimodal chat conversation ([V1 full, V2 header, V3 summary] + deterministic JSON instruction → exact canonical JSON target). We loaded Qwen2.5-VL-3B in FP16, froze its vision encoder, attached FP32 LoRA adapters (r=16, α=32, dropout=0.10) to all 7 language linear layers (37.15M = 0.98% params), applied −100 masking on all non-assistant tokens, and trained with AdamW (lr=1e−4, wd=0.05), 10% cosine warmup, gradient clipping (1.0), effective batch size 8 (1×8 accumulation), gradient checkpointing, and FP16 GradScaler for up to 5 epochs. Validation ran on 94 receipts every epoch; early stopping (patience=2) halted at Epoch 4 (200 min total) and restored the best Epoch 2 checkpoint (val loss 0.0365).</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> আমরা ৫৩২টা ট্রেনিং রিসিটের প্রতিটিকে ৩টা ভিউ (পুরো ছবি + উপরের ৪৫% + নিচের ৫৫%) ও সঠিক JSON উত্তরের চ্যাট ফরম্যাটে সাজিয়েছি। তারপর Qwen2.5-VL-3B-এর Vision অংশ লক রেখে Language অংশের ৭টা লেয়ারে মাত্র ০.৯৮% LoRA ওয়েট বসিয়ে −100 লস মাস্কিং দিয়ে ট্রেন করেছি। প্রতি ইপক শেষে ৯৪টা রিসিটে ভ্যালিডেশন চেক করে ২য় ইপকের সেরা মডেলটা (val loss 0.0365) রিস্টোর করেছি।</div>
+        </div>
+        <div class="card eng-card">
+          <div class="card-head"><strong>2. Challenge 1: 14.56 GB Kaggle T4 VRAM Limit &amp; Out-of-Memory (OOM)</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Full fine-tuning of a 3.79B multimodal model on 3 high-resolution views requires &gt;60 GB VRAM. We solved this by combining: (i) frozen FP16 base weights (~7.5 GB), (ii) 0.98% FP32 LoRA (~0.6 GB with AdamW states), (iii) micro-batch 1 × 8 gradient accumulation, (iv) activation gradient checkpointing, (v) bounded view sizes (768/448/448 px), and (vi) PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True + periodic torch.cuda.empty_cache().</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> সমস্যা ছিল: Kaggle-এর মাত্র ১৪.৫৬ জিবি GPU-তে ৩.৭৯ বিলিয়ন মডেল ও ৩টা ছবি ঢোকালেই মেমোরি ফুল (OOM) হয়ে যেত। সমাধান করেছি: মূল মডেল FP16-এ ফ্রিজ রেখে, মাত্র ০.৯৮% LoRA ব্যবহার করে, Gradient Checkpointing ও ১×৮ Gradient Accumulation চালু করে এবং ইমেজ রিজোলিউশন (768/448/448) কন্ট্রোল করে।</div>
+        </div>
+        <div class="card eng-card">
+          <div class="card-head"><strong>3. Challenge 2: FP16 NaN Loss Underflow on Turing (CC 7.5) GPUs</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Tesla T4 lacks native BF16 hardware; pure FP16 LoRA training underflows tiny gradients into NaN/Inf. Casting trainable LoRA weights to FP32 master weights paired with PyTorch GradScaler dynamic loss scaling eliminated NaN updates completely across all 268 steps.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> সমস্যা ছিল: Tesla T4 GPU-তে BF16 নেই, আর শুধু FP16-এ ছোট LoRA গ্রেডিয়েন্ট ০ হয়ে NaN এরর আসত। সমাধান করেছি: LoRA ওয়েটগুলো FP32 মাস্টার ওয়েটে রেখে PyTorch GradScaler ব্যবহার করে—ফলে ২৬৮ স্টেপে একটাও NaN হয়নি।</div>
+        </div>
+        <div class="card eng-card">
+          <div class="card-head"><strong>4. Challenge 3: Transformers 5.x Compatibility &amp; Secondary Qwen3-VL Isolation</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Kaggle upgraded to Transformers 5.20.2 where Qwen2_5_VLImageProcessor raised class-resolution conflicts, and loading Qwen3-VL-4B with the Qwen2.5 class caused MISMATCH/MISSING weight errors. We implemented a clean processor shim to Qwen2VLImageProcessor for Qwen2.5-VL, and fully offloaded the primary model before loading Qwen3-VL-4B strictly via AutoModelForImageTextToText for its isolated 5-receipt check.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> সমস্যা ছিল: Kaggle-এ নতুন Transformers 5.20.2 ভার্সনে Qwen2_5_VLImageProcessor-এ এরর আসছিল এবং Qwen3-VL লোড করতে গেলে টেনসর মিসম্যাচ হচ্ছিল। সমাধান করেছি: Qwen2VLImageProcessor-এ ক্লিন কম্প্যাটিবিলিটি শিম দিয়ে, এবং Qwen3-VL চালানোর আগে মেইন মডেল VRAM থেকে খালি করে AutoModelForImageTextToText দিয়ে আলাদাভাবে চালিয়ে।</div>
+        </div>
+        <div class="card eng-card">
+          <div class="card-head"><strong>5. Challenge 4: Kaggle Session Timeouts &amp; Fair Zero-Shot vs. FT Comparison</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English</span> Multi-hour training + 5-tier evaluation on 347 receipts risks Kaggle kernel timeouts, while reloading two models risks drift. We built atomic step/epoch crash-safe checkpointing (saving LoRA, AdamW, scheduler, RNG), incremental per-document JSON caching, an adapter weight integrity assertion before Cond C/D, and PEFT disable_adapter() toggling for bit-identical base comparisons.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">বাংলা ব্যাখ্যা</span> সমস্যা ছিল: Kaggle সেশন টাইমআউট হলে ঘণ্টার পর ঘণ্টা ট্রেনিং নষ্ট হওয়ার ভয় ছিল। সমাধান করেছি: অ্যাটমিক অটো-রিজিউম চেকপয়েন্ট, প্রতি রিসিটের রেজাল্ট সাথে সাথে ডিস্কে ক্যাশ করা, এবং disable_adapter() দিয়ে একই মডেলের ওপর ৫টা অ্যাবলেশন নিরাপদে চালিয়ে।</div>
+        </div>
+
+<h1 class="mod">MODULE 4: EXHAUSTIVE VIVA-VOCE Q&amp;A BANK (INCLUDING HARD TRAP QUESTIONS)</h1>
+<p class="intro">Red-bordered cards mark <strong>high-probability trap questions</strong> (like why Condition B dropped, why Phase 3 got p=1.00, why Date Superficial Format jumped to 322, and why Address Exact Match is 61.1%). Mastering these answers turns tough traps into your strongest defense moments.</p>
+
+        <div class="card qa-card">
+          <div class="card-head"><strong>Q1. In one minute, what problem did your thesis solve and why was it necessary?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. Financial teams still receive millions of scanned thermal receipts with faded ink, tilt, and arbitrary merchant layouts. Classical OCR breaks permanently on faded digits, layout transformers suffer severe accuracy drops on unseen vendors, and cloud LLMs are slow (~30s/page), expensive, and expose confidential bills externally. We built an offline, single-GPU, OCR-free 3-phase VLM pipeline that reaches 96.47% F1, compresses unseen-vendor bias, and verifies outputs deterministically.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: কাগজের রিসিট থেকে ডেটা তুলতে পুরনো OCR ঝাপসা কালিতে ভুল করে, LayoutLM নতুন দোকানে ফেল করে, আর ক্লাউড LLM স্লো ও প্রাইভেসির জন্য ঝুঁকিপূর্ণ। আমরা একটা লোকাল, অফলাইন, OCR-free ৩-ধাপের VLM সিস্টেম বানিয়েছি যা ৯৬.৪৭% F1 দেয়, নতুন দোকানেও ভালো চলে, এবং রুল দিয়ে আউটপুট ভেরিফাই করে।</div>
+        </div>
+        <div class="card qa-card">
+          <div class="card-head"><strong>Q2. Why did you choose Qwen2.5-VL-3B-Instruct instead of LayoutLMv3, Donut, or GPT-4o?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. LayoutLMv3 requires an external OCR engine and suffers OCR cascades plus vendor layout bias. Donut resizes images to fixed rectangles and lacks instruction-following flexibility. GPT-4o is closed-source, costly, non-reproducible, and cannot process private invoices offline. Qwen2.5-VL-3B is open-weight, OCR-free, natively dynamic-resolution via M-RoPE, and fits cleanly inside one 16 GB GPU.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: LayoutLMv3-এ আলাদা OCR লাগে; Donut-এ রিসিট ফিক্সড সাইজে চ্যাপ্টা হয়ে যায়; আর GPT-4o ক্লোজড ক্লাউড API যাতে প্রাইভেসি থাকে না ও খরচ হয়। Qwen2.5-VL-3B ওপেন-সোর্স, OCR-free, লম্বা রিসিট আসল অনুপাতে পড়তে পারে, এবং একটা ফ্রি ১৬ জিবি GPU-তেই চলে।</div>
+        </div>
+        <div class="card qa-card trap-card">
+          <div class="card-head"><strong>Q3. TRAP QUESTION: Why did Condition B (Spatial Anchors without LoRA) make accuracy WORSE than raw Condition A (91.79% vs 92.50%, RMSE 49.41)?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. This is actually our most valuable scientific finding! In zero-shot mode, Qwen2.5-VL was never trained to reconcile three overlapping crops of the same receipt simultaneously. So zooming into header/footer crops caused cross-view attention confusion—making the base model occasionally copy a phone number, GST code, or cash-tendered amount as the total (spiking RMSE to 49.41). Once we applied 0.98% LoRA on those exact three views (Cond C), the model learned cross-view reconciliation, surging F1 to 96.40% and slashing RMSE by 98.5% to 0.730. Reporting H1&#x27;s rejection honestly gives practitioners a clear rule: never use multi-crop VLM prompting zero-shot without domain adaptation!</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায় (খুব ইম্পর্ট্যান্ট ট্র্যাপ প্রশ্ন!): প্যানেল এটা জিজ্ঞেস করলে ভয় পাবেন না—হাসিমুখে বলুন এটাই আমাদের অন্যতম বড় রিসার্চ ফাইন্ডিং! LoRA ছাড়া জিরো-শট মডেলকে একই রিসিটের ৩টা ওভারল্যাপিং ছবি একসাথে দিলে মডেল কনফিউজ হয়ে যায় এবং ভুল করে GST বা ফোন নম্বরকে টোটাল ধরে ফেলে (তাই RMSE ৪৯.৪১ হয়)। কিন্তু LoRA ট্রেন করার পর মডেল শিখে যায় ৩টা ছবি কীভাবে মিলিয়ে পড়তে হয়—তাই F1 ৯৬.৪০% হয়ে যায় আর RMSE ৯৮.৫% কমে ০.৭৩০ হয়!</div>
+        </div>
+        <div class="card qa-card trap-card">
+          <div class="card-head"><strong>Q4. TRAP QUESTION: Phase 3 (Cond D vs. Cond C) only rescued 1 receipt out of 347 and got McNemar p = 1.00. So why keep Phase 3 at all?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. Three crucial reasons: (1) Condition C was already so strong (99.14% ACPR) that only 3 fields out of 1,388 even violated syntactic rules—yet Phase 3 achieved 99.83% specificity, rescued receipt X51006619704 (&#x27;10/2000&#x27;→&#x27;2016-01-11&#x27;) to 4/4 exact match, and committed ZERO regressions for only 0.018s latency; (2) Phase 3 standardizes all dates into database-ready ISO 8601 (YYYY-MM-DD) and guarantees 100% valid JSON; (3) SROIE v2 lacks itemized line/tax ground truth, so full accounting conservation laws (Eq. 5) are built and unit-verified in software ready to activate on itemized B2B/CORD invoices.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: বলুন—প্রথমত, Cond C এমনিতেই ৯৯.১৪% ভ্যালিড ছিল বলে মাত্র ৩টা ফিল্ডে রুল ভেঙেছিল, তার মধ্যে X51006619704-কে একদম নির্ভুলভাবে উদ্ধার করেছে এবং একটাও সঠিক উত্তর নষ্ট করেনি (০ রিগ্রেশন, ৯৯.৮৩% স্পেসিফিসিটি, সময় লেগেছে মাত্র ০.০১৮ সেকেন্ড)। দ্বিতীয়ত, এটি সব তারিখকে ISO 8601 করে। তৃতীয়ত, SROIE-তে লাইন-আইটেম ও ট্যাক্স না থাকায় যোগফলের অডিট চালানো যায়নি—কর্পোরেট ইনভয়েসে এটি আরও বড় কাজ করবে।</div>
+        </div>
+        <div class="card qa-card trap-card">
+          <div class="card-head"><strong>Q5. TRAP QUESTION: In Fig. 11 (Error Taxonomy), why did &#x27;Date Superficial Format Difference Only&#x27; jump from 36 to 322? Did your model break dates?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. Not at all! That jump is 100% intentional proof that Phase 3 ISO 8601 normalization worked. Raw SROIE ground truth stores regional formats like &#x27;18/01/2018&#x27; or &#x27;11-01-16&#x27;, whereas Condition D outputs uniform &#x27;2018-01-18&#x27; for ERP databases. Comparing raw unnormalized strings flags that format change on 322 receipts, while actual semantic date accuracy is 97.98% F1 and 93.08% strict exact match!</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: একদমই না! এটা কোনো এরর নয়—বরং আমাদের Phase 3 ঠিকমতো কাজ করার প্রমাণ। SROIE ডেটাসেটে তারিখ &#x27;18/01/2018&#x27; ফরম্যাটে আছে, আর আমাদের মডেল ডাটাবেসের জন্য &#x27;2018-01-18&#x27; (ISO 8601) দিয়েছে। তাই কাঁচা স্ট্রিং মেলালে ৩২২টা আলাদা দেখায়, কিন্তু আসল তারিখের অ্যাকুরেসি ৯৭.৯৮% F1!</div>
+        </div>
+        <div class="card qa-card">
+          <div class="card-head"><strong>Q6. Why is Address Strict Exact Match only 61.10% when Address F1 is 96.25%?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. Store addresses in SROIE span 55 to 110 characters across multiple wrapped lines with lot numbers, commas, and postal codes. Missing a single comma or space fails Strict Exact Match (0.0) even when 99% of characters match! Our confusion matrix proves this: out of 135 non-exact addresses in Cond D, 121 (90%) are high-similarity Near Matches (NES ≥ 0.80) and only 14 are truly wrong.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: দোকানের ঠিকানা ৬০–১১০ অক্ষরের লম্বা ৩-৪ লাইনের হয়। একটা কমা বা স্পেস কম পড়লেই Strict Exact Match ০ হয়ে যায়, যদিও ৯৯% লেখা ঠিক থাকে। ১৩৫টি নন-এগজ্যাক্ট ঠিকানার মধ্যে ১২১টাই হলো সামান্য পাংচুয়েশন পার্থক্য (Near Match), আসল ভুল মাত্র ১৪টি।</div>
+        </div>
+        <div class="card qa-card">
+          <div class="card-head"><strong>Q7. Why did Company F1 drop from 98.81% (In-Sample) to 86.17% (Out-of-Sample)?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. Forensic inspection of our lowest-NES Out-of-Sample receipts (like X51006647984 and X51007579719) shows the model reads the printed text accurately—Totals and Dates are 100% exact—but unseen receipts often display both a storefront brand logo (&#x27;KECHARA OASIS&#x27;) and a legally registered corporate name (&#x27;KECHARA VEGETARIAN RESTAURANT S/B&#x27;), or a food-court mall name above a stall name. Choosing which one matches the annotator&#x27;s convention is a semantic ambiguity that future vendor-registry grounding can resolve.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: অচেনা দোকানের রিসিটে অনেক সময় উপরে বড় করে শপিং মল বা ব্র্যান্ডের লোগো থাকে (যেমন &#x27;KECHARA OASIS&#x27;) আর নিচে ছোট করে লিগ্যাল নাম থাকে (&#x27;KECHARA VEGETARIAN RESTAURANT S/B&#x27;)। মডেল লেখা ঠিকই পড়ে, কিন্তু কোনটাকে কোম্পানি ধরবে তা নিয়ে কনফিউশন হয়—অথচ ওই রিসিটগুলোর টাকা ও তারিখ ১০০% সঠিক এসেছে!</div>
+        </div>
+        <div class="card qa-card">
+          <div class="card-head"><strong>Q8. Why did your model (and even Qwen3-VL-4B!) both fail on receipt X51005200931 (reading 436.20 as 438.20)?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. On receipt X51005200931, severe physical thermal fade wore out the open gap of the digit &#x27;6&#x27; in &#x27;436.20&#x27; so visually it resembles &#x27;8&#x27; to every vision model (Cond A, Cond D, and Qwen3-VL-4B). Because SROIE only annotates 4 fields without line items, no single-field rule can know &#x27;438.20&#x27; is wrong. Only extracting line items + subtotal + GST and running our Eq. (5) conservation law (411.50 + 24.69 + 0.01 = 436.20 ≠ 438.20) can catch that physical optical limit.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: ওই রিসিটে থার্মাল কালি এতটাই নষ্ট হয়ে গেছে যে &#x27;436.20&#x27;-এর &#x27;6&#x27;-টা দেখতে হুবহু &#x27;8&#x27;-এর মতো লাগে—তাই আমাদের মডেল এমনকি বড় Qwen3-VL-4B-ও &#x27;438.20&#x27; পড়েছে। শুধু ছবি দেখে এটা ঠিক করা সম্ভব নয়; একমাত্র সাবটোটাল + ট্যাক্স যোগ করে (Eq. 5) চেক করলেই ধরা সম্ভব, যা আমরা ফিউচার ওয়ার্কে CORD/B2B ডেটাসেটে চালু করার প্রস্তাব দিয়েছি।</div>
+        </div>
+        <div class="card qa-card">
+          <div class="card-head"><strong>Q9. Why did you restore Epoch 2 instead of Epoch 4 when Epoch 4 had much lower training loss (0.0078 vs 0.0335)?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. Training loss dropping to 0.0078 on 532 receipts means the model was memorizing specific recurring training store templates. Meanwhile, validation loss on 94 unseen receipts hit its minimum at Epoch 2 (0.0365) and worsened across Epoch 3 (0.0388) and Epoch 4 (0.0431). Restoring Epoch 2 prevented overfitting and protected Out-of-Sample generalization.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: ট্রেনিং লস ০.০০৭৮ হওয়া মানে ভালো নয়—বরং মডেল ট্রেনিংয়ের দোকানগুলো মুখস্থ করে ফেলেছে (Overfitting)। ভ্যালিডেশন লস ২য় ইপকে সবচেয়ে কম (০.০৩৬৫) ছিল এবং পরে বেড়েছে। তাই সেরা জেনারেলাইজেশনের জন্য ২য় ইপক রিস্টোর করেছি।</div>
+        </div>
+        <div class="card qa-card">
+          <div class="card-head"><strong>Q10. Why did you freeze the Vision Encoder and only apply LoRA to the 7 language decoder projections?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. Qwen2.5-VL&#x27;s ViT was already pre-trained on millions of documents and already extracts strong stroke and character features. Unfreezing the ViT on only 532 receipts would risk destroying its general visual robustness and double VRAM use. Adapting the 7 attention and MLP projections inside the decoder teaches the model how to fuse our 3 spatial views and map them cleanly to SROIE&#x27;s JSON schema.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: Qwen2.5-VL-এর Vision Encoder আগে থেকেই কোটি কোটি ডকুমেন্টে ট্রেইনড—সেটা আনফ্রিজ করলে ৫৩২টা ছবিতে ওভারফিট হয়ে অক্ষর চেনার সাধারণ ক্ষমতা নষ্ট হতো এবং মেমোরি লাগত দ্বিগুণ। Language অংশের ৭টা লেয়ারে LoRA দিয়েই মডেল ৩টা ভিউ মিলিয়ে সঠিক JSON বানাতে শিখে গেছে।</div>
+        </div>
+        <div class="card qa-card">
+          <div class="card-head"><strong>Q11. Why did you use LoRA rank r=16 and alpha α=32 (ratio 2.0)?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. Rank r=16 provides enough representational capacity across 7 projections (37.15M = 0.98% params) to learn multi-view cross-attention and formatting without memorizing 532 receipts, while α=2r=32 is the standard LoRA scaling heuristic providing smooth gradient updates alongside dropout=0.10 and weight decay=0.05.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: r=16 এবং α=32 হলো LoRA-এর স্ট্যান্ডার্ড ব্যালান্সড সেটিং (স্কেলিং রেশিও ২.০)। এতে মডেল ৩টা ভিউ বোঝার মতো যথেষ্ট ক্যাপাসিটি পায় (০.৯৮% প্যারামিটার), আবার র‍্যাংক খুব বড় না হওয়ায় ওভারফিটিংও হয় না।</div>
+        </div>
+        <div class="card qa-card">
+          <div class="card-head"><strong>Q12. Why did you use CIELAB L*-channel CLAHE instead of Otsu binarization for the VLM?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. Classical OCR engines often prefer harsh black-and-white Otsu bitmaps, but Vision Transformers like Qwen2.5-VL were pretrained on anti-aliased RGB images—harsh binarization breaks thin thermal strokes and shifts visual feature statistics. So we use grayscale/edges ONLY to measure margins and skew, while feeding mild CIELAB L*-channel CLAHE RGB (clip=1.5) to the VLM.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: পুরনো OCR-এ সাদাকালো বাইনারি ছবি ভালো কাজ করলেও VLM-এর Vision Transformer ন্যাচারাল RGB ছবিতে ট্রেইনড। সাদাকালো করলে ঝাপসা অক্ষর ভেঙে যায়। তাই আমরা শুধু মাপজোখ (মার্জিন/স্কিউ)-এর জন্য গ্রেস্কেল ব্যবহার করে, VLM-কে দিই হালকা CIELAB CLAHE করা ন্যাচারাল RGB ছবি।</div>
+        </div>
+        <div class="card qa-card">
+          <div class="card-head"><strong>Q13. Why do you need BOTH MAE and RMSE for monetary totals?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. MAE treats all ringgit errors linearly, whereas RMSE squares large errors and acts as an outlier detector. When Condition B misread a serial number as a total on a few receipts, CER barely changed (0.0626), yet RMSE jumped 11× to 49.41—immediately catching the accounting danger.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: MAE সাধারণ গড় ভুল দেখায়, কিন্তু অ্যাকাউন্টিংয়ে একটা ১০০ টাকার ভুল ১০০টা ১ টাকার ভুলের চেয়ে ভয়াবহ। RMSE বড় ভুলকে স্কয়ার করে অনেক বড় করে দেখায়—তাই Cond B-এর ভুলটা RMSE (৪৯.৪১) সাথে সাথেই ধরিয়ে দিয়েছে।</div>
+        </div>
+        <div class="card qa-card">
+          <div class="card-head"><strong>Q14. How did you prevent data/vendor leakage in your train/test split?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. Following Krieger et al. [1], we normalized every company name into a 10-character alphanumeric vendor key. The 626 training receipts split into 532 Train (198 vendors) and 94 Val (53 vendors). Any test receipt whose vendor key appeared in the 532 training scans went to In-Sample (253 scans, 66 seen vendors), and the remaining 94 scans (79 vendors) formed a strictly unseen Out-of-Sample split with zero vendor overlap.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: প্রতিটি দোকানের নামের প্রথম ১০ অক্ষর দিয়ে ইউনিক ভেন্ডর-কী বানিয়েছি। ট্রেনিংয়ের ৫৩২টা রিসিটের কোনো দোকানই Out-of-Sample (৯৪টা রিসিট, ৭৯টা নতুন দোকান) স্প্লিটে নেই—তাই জিরো ভেন্ডর লিকেজ নিশ্চিত হয়েছে।</div>
+        </div>
+        <div class="card qa-card">
+          <div class="card-head"><strong>Q15. Is your comparison against Krieger [1], Yashwant [2], Arslan [4], and Wang [5] fair if they used different datasets?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. We explicitly state in our paper that raw F1 scores across different datasets (German, Turkish, Chinese, multilingual) are contextual, not strictly apples-to-apples. For strict same-dataset comparison, we benchmark against the five published ICDAR 2019 SROIE baselines [7]–[11] (where our OCR-free 98.02% In-Sample F1 outperforms LayoutLM, PICK, TRIE, and LayoutLMv2!). Across [1],[2],[4],[5], we compare architectural properties: Layout Bias ΔF1 (5.74% vs 17.42%), offline latency (11.12s vs 30s cloud API), CER (2.80% vs 5.44%), and OCR-free operation.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: এই প্রশ্নের উত্তরটাই আপনাকে প্রো রিসার্চার প্রমাণ করবে! বলুন—আমরা কখনোই দাবি করিনি যে ভিন্ন ডেটাসেটের F1 সরাসরি তুলনাযোগ্য। একই SROIE ডেটাসেটে আমাদের সরাসরি তুলনা LayoutLM/PICK/TRIE/LayoutLMv2 [7]–[11]-এর সাথে, যেখানে OCR ছাড়াই আমরা ওদের সমকক্ষ/উপরে। আর [1],[2],[4],[5]-এর সাথে আমরা তুলনা করেছি Vendor Bias (ΔF1), স্পিড, অফলাইন প্রাইভেসি এবং CER।</div>
+        </div>
+        <div class="card qa-card">
+          <div class="card-head"><strong>Q16. Is 11.12 seconds per receipt practical for real-world companies?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. Yes for asynchronous enterprise Accounts Payable batch processing: one commodity 14.56 GB T4 GPU processes 5.40 receipts/min, which is over 7,700 invoices per GPU-day completely offline with zero cloud API fees—2.7× faster than LlamaExtractor (30 s/page [2]). For real-time mobile scanning, our future work outlines 4-bit AWQ/vLLM quantization and confidence-gated single-view routing to drop latency under 3 seconds.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: কোম্পানির ব্যাক-অফিস অ্যাকাউন্টস পেয়াবল ব্যাচ প্রসেসিংয়ে একটা সাধারণ T4 GPU দিনে ৭,৭০০+ রিসিট একদম ফ্রি ও অফলাইনে প্রসেস করতে পারে (যা ক্লাউড LLM-এর ৩০ সেকেন্ডের চেয়ে ২.৭ গুণ দ্রুত)। আর লাইভ মোবাইল অ্যাপের জন্য ফিউচার ওয়ার্কে 4-bit vLLM দিয়ে ৩ সেকেন্ডের নিচে নামানো যাবে।</div>
+        </div>
+        <div class="card qa-card">
+          <div class="card-head"><strong>Q17. Why did you use non-parametric statistical tests (Bootstrap, McNemar, Wilcoxon) instead of a standard t-test?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. Document-level F1 and NES scores are bounded between 0 and 1 and heavily skewed near 1.0, violating the Gaussian normality assumption of a t-test. Bootstrap 95% CIs, paired McNemar tests (for binary 4/4 exactness), and paired Wilcoxon signed-rank tests (for continuous NES) require zero normality assumptions and test paired differences on the exact same 347 receipts.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: F1 স্কোর ০ থেকে ১-এর মধ্যে থাকে এবং বেশিরভাগ স্কোর ১-এর কাছাকাছি জমে থাকে—তাই এটি Normal Distribution মানে না, ফলে সাধারণ t-test করা ভুল হতো। তাই আমরা নন-প্যারামেট্রিক Bootstrap, McNemar ও Wilcoxon টেস্ট ব্যবহার করেছি।</div>
+        </div>
+        <div class="card qa-card">
+          <div class="card-head"><strong>Q18. What feedback did you receive in earlier defenses and how did you improve the thesis?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. Across Proposal and Pre-Defenses 1 &amp; 2, we strengthened four core areas: (1) replaced unstratified random splitting with leakage-free Krieger vendor stratification; (2) introduced PEFT disable_adapter() isolation so base and fine-tuned models share bit-identical base weights; (3) added full statistical rigor (Bootstrap CIs, McNemar/Wilcoxon, 3-panel confusion matrices, 11-class error taxonomy); and (4) verified 100% consistency between our 3-phase methodology diagram, Kaggle outputs, 65-page thesis book, and 8-page IEEE conference paper.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: আগের প্রি-ডিফেন্সগুলোর ফিডব্যাক মেনে আমরা (১) ভেন্ডর-লিকেজ ফ্রি স্প্লিট করেছি, (২) disable_adapter() দিয়ে নিরপেক্ষ অ্যাবলেশন করেছি, (৩) পূর্ণাঙ্গ স্ট্যাটিসটিক্যাল টেস্ট ও এরর অ্যানালাইসিস যোগ করেছি, এবং (৪) আমাদের ৩-ধাপের মেথডলজি, থিসিস বই ও কনফারেন্স পেপারকে ১০০% সামঞ্জস্যপূর্ণ করেছি।</div>
+        </div>
+        <div class="card qa-card">
+          <div class="card-head"><strong>Q19. What is the current status of your Thesis Manuscript and Research Paper?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. Our complete single-column A4 thesis book (~65 content pages, 4 chapters, verified tables &amp; figures) is finalized and formatted to university guidelines. Our 8-page two-column IEEE research paper is finalized, verified against all Kaggle artifacts, and ready for submission to our target IEEE conference/journal [State Target Venue &amp; Planned Submission Timeline].</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: আমাদের ইউনিভার্সিটি গাইডলাইন অনুযায়ী সম্পূর্ণ সিঙ্গেল-কলাম থিসিস বই (৬৫ পেজ, ৪ অধ্যায়) এবং ৮ পেজের IEEE কনফারেন্স পেপার দুটোই সম্পন্ন ও রেডি আছে, এবং খুব দ্রুত আমরা টার্গেট IEEE কনফারেন্সে সাবমিট করব।</div>
+        </div>
+        <div class="card qa-card">
+          <div class="card-head"><strong>Q20. How would your system handle multi-page B2B VAT invoices or Bengali/handwritten invoices?</strong></div>
+          <div class="en-box"><span class="lang-tag en-tag">English Answer</span> A. Currently our adapter is fine-tuned on English/Malay single-page retail slips with static 45%/55% vertical macro-ROIs. To handle multi-page B2B or Bengali invoices, we would: (1) replace static vertical crops with a lightweight learned region-proposal detector for sidebars/multi-page summaries; (2) expand our JSON schema to extract itemized line tables + tax rows so Eq. (5) runs live; and (3) include multilingual/Bengali annotated invoices in the LoRA SFT dataset—since Qwen2.5-VL already has strong multilingual pretraining.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলায়</span> সহজ বাংলায়: বর্তমানে আমাদের LoRA অ্যাডাপ্টার ইংরেজি/মালয় সিঙ্গেল-পেজ রিসিটে ট্রেইনড। মাল্টি-পেজ বা বাংলা ইনভয়েসের জন্য আমরা ৩টা কাজ করব: (১) ফিক্সড ৪৫%/৫৫% ক্রপের বদলে লার্নড ROI ডিটেক্টর, (২) লাইন-আইটেম ও ভ্যাট ফিল্ড যোগ করে Eq. (5) চালু করা, এবং (৩) কিছু বাংলা ইনভয়েস দিয়ে LoRA ফাইন-টিউন করা (Qwen2.5-VL আগে থেকেই বাংলা অক্ষর কিছুটা চেনে)।</div>
+        </div>
+
+<h1 class="mod">MODULE 5: VERIFIED SUMMARY TABLES &amp; ALL 14 OUTPUT FIGURES EXPLAINED (EN + বাংলা)</h1>
+<p class="intro">Below are the four core verified data tables plus <strong>every single figure generated from our methodology and Kaggle /output folder (all 14 figures)</strong>. Beneath each table and figure you will find a 20-second Easy English examiner explanation and a simple Bengali breakdown.</p>
+
+<h2>Key Verified Tables Snapshot (100% From Committed /output CSVs)</h2>
+
+<table class="data">
+  <thead>
+    <tr><th>Ablation Stage</th><th>In-Sample F1 (253)</th><th>Out-of-Sample F1 (94)</th><th>Combined F1 [95% CI]</th><th>ΔF1 Gap</th><th>Strict EM</th><th>Doc Exact</th><th>CER</th><th>MAE / RMSE</th><th>ACPR</th><th>Latency</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Cond A (Raw Base)</td><td>0.9437</td><td>0.8747</td><td>0.9250 [0.9105, 0.9395]</td><td>0.0690</td><td>0.7889</td><td>41.21%</td><td>0.0639</td><td>0.537 / 4.509</td><td>0.9856</td><td>7.08 s</td></tr>
+    <tr><td>Abl B0 (+Phase 1)</td><td>0.9555</td><td>0.8856</td><td>0.9366 [0.9236, 0.9488]</td><td>0.0699</td><td>0.8019</td><td>43.23%</td><td>0.0510</td><td>0.366 / 3.605</td><td>0.9942</td><td>7.23 s</td></tr>
+    <tr><td>Cond B (+Spatial Base)</td><td>0.9397</td><td>0.8590</td><td>0.9179 [0.9027, 0.9337]</td><td>0.0807</td><td>0.7464</td><td>35.45%</td><td>0.0626</td><td>4.409 / 49.41</td><td>0.9827</td><td>7.56 s</td></tr>
+    <tr><td>Cond C (+LoRA Ep 2)</td><td>0.9792</td><td>0.9229</td><td>0.9640 [0.9532, 0.9733]</td><td>0.0564</td><td>0.8401</td><td>51.30%</td><td>0.0286</td><td>0.080 / 0.730</td><td>0.9914</td><td>11.10 s</td></tr>
+    <tr class="hl"><td>Cond D (Full Pipeline)</td><td>0.9802</td><td>0.9229</td><td>0.9647 [0.9546, 0.9741]</td><td>0.0574</td><td>0.8408</td><td>51.59%</td><td>0.0280</td><td>0.080 / 0.730</td><td>0.9942</td><td>11.12 s</td></tr>
+  </tbody>
+</table>
+<div class="en-box"><span class="lang-tag en-tag">Table A Summary</span> Phase 1 pre-processing (Abl B0) gives a free +1.16% F1 gain; zero-shot 3-view spatial cropping (Cond B) hurts (-0.71% F1, RMSE 49.41); adding 0.98% LoRA (Cond C) surges F1 to 96.40% and cuts RMSE 98.5%; Phase 3 (Cond D) hits peak 96.47% F1, 0.121 Out-of-Sample RMSE, 99.42% ACPR, and 100% JSON validity.</div>
+<div class="bn-box" style="margin-bottom:10pt;"><span class="lang-tag bn-tag">বাংলায় সারমর্ম</span> এই টেবিলটাই আমাদের রিসার্চের প্রাণ! ধাপে ধাপে দেখায়: ছবি পরিষ্কারে (Abl B0) লাভ হয়; LoRA ছাড়া ৩টা ছবি দিলে (Cond B) মডেল কনফিউজ হয়ে RMSE ৪৯.৪১ হয়; LoRA দিলে (Cond C) অ্যাকুরেসি ৯৬.৪০% ও RMSE ০.৭৩০-এ নেমে আসে; আর Phase 3 যোগ করে (Cond D) সেরা ৯৬.৪৭% F1 ও ১০০% JSON পাওয়া যায়।</div>
+
+<table class="data">
+  <thead>
+    <tr><th>Hypothesis / Contrast</th><th>McNemar p (Discordant b/c)</th><th>Wilcoxon p</th><th>Official Verdict</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>H1: Cond A vs. Cond B (Zero-Shot Spatial Anchors)</td><td>0.0251 (46 A-wins vs. 26 B-wins)</td><td>0.000069</td><td><strong>REJECTED</strong> (Significant drop without LoRA)</td></tr>
+    <tr><td>H2: Cond B vs. Cond C (Multi-Epoch PEFT LoRA)</td><td>&lt; 0.0001 (8 B-wins vs. 63 C-wins)</td><td>&lt; 0.0001</td><td><strong>STRONGLY SUPPORTED</strong> (All splits)</td></tr>
+    <tr><td>H3: Cond C vs. Cond D (Phase 3 Audit on 4-Field SROIE)</td><td>1.0000 (0 losses vs. 1 rescue)</td><td>1.0000</td><td><strong>NOT SIG. ON 4-FIELD</strong> (99.83% spec., 0 reg.)</td></tr>
+    <tr class="hl"><td>H4: Cond A vs. Cond D (Complete End-to-End Pipeline)</td><td>0.00019 (26 losses vs. 62 wins)</td><td>&lt; 0.0001</td><td><strong>STRONGLY SUPPORTED</strong> (+36 net exact docs)</td></tr>
+  </tbody>
+</table>
+<div class="en-box"><span class="lang-tag en-tag">Table B Summary</span> Our statistical audit proves H2 and H4 with very strong significance (p &lt; 0.0002), honestly documents H1's rejection (justifying why LoRA is mandatory for multi-view grounding), and transparently explains H3's bounded power on 4-field SROIE.</div>
+<div class="bn-box" style="margin-bottom:10pt;"><span class="lang-tag bn-tag">বাংলায় সারমর্ম</span> H2 (LoRA) আর H4 (সম্পূর্ণ পাইপলাইন) স্ট্যাটিসটিক্যালি শতভাগ প্রমাণিত (p &lt; 0.0002)। H1 রিজেক্ট হওয়াটা প্রমাণ করে যে জিরো-শট মাল্টি-ভিউ কাজ করে না—LoRA লাগবেই! আর H3-তে রিগ্রেশন শূন্য।</div>
+
+<table class="data">
+  <thead>
+    <tr><th>Study / Model</th><th>Dataset</th><th>OCR?</th><th>Headline F1 / Acc</th><th>Unseen Bias ΔF1</th><th>CER / Math Err</th><th>Speed &amp; Privacy</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Krieger et al. [1] (LayoutLM)</td><td>1,059 German (14 fld)</td><td>Yes</td><td>87.6% In / 70.2% Out</td><td>17.42% (others 32–43%)</td><td>—</td><td>Local GPU</td></tr>
+    <tr><td>Yashwant et al. [2] (LlamaExt.)</td><td>102 Multilingual</td><td>No (Cloud)</td><td>94% (Docling 63%)</td><td>Not separated</td><td>5% math err</td><td>30 s/p Closed Cloud</td></tr>
+    <tr><td>Arslan [4] (YOLOv5+TTUR)</td><td>5,306 Turkish (7 fld)</td><td>Yes</td><td>94.74% F1, 90.98% Acc</td><td>Not separated</td><td>5.44% CER</td><td>0.27 s CPU (keywords)</td></tr>
+    <tr><td>Wang et al. [5] (InvoiceOCR)</td><td>6,349 Chinese bills</td><td>Yes</td><td>82–85% Paper / 96–98% Elec</td><td>Not separated</td><td>—</td><td>Local GPU (OCR only)</td></tr>
+    <tr><td>SROIE OCR Models [7]–[11]</td><td>ICDAR SROIE (4 fld)</td><td>Yes</td><td>95.24%–98.17% (unstrat.)</td><td>Unstratified</td><td>—</td><td>Local GPU + Ext OCR</td></tr>
+    <tr class="hl"><td>Our Framework (Cond D)</td><td>SROIE v2 (253 In / 94 Out)</td><td>No (OCR-Free)</td><td>96.47% (98.02 In / 92.29 Out)</td><td>5.74% (~3× lower)</td><td>2.80% CER</td><td>11.12 s/doc 100% Offline</td></tr>
+  </tbody>
+</table>
+<div class="en-box"><span class="lang-tag en-tag">Table C Summary</span> Highlights our balanced competitive edge: ~3× smaller unseen-vendor bias than Krieger [1], 2.7× faster and 100% private vs. cloud LlamaExtractor [2], nearly half the CER of Arslan [4], stronger scanned-paper accuracy than Wang [5], and top-tier In-Sample SROIE F1 (98.02%) without any external OCR.</div>
+<div class="bn-box" style="margin-bottom:12pt;"><span class="lang-tag bn-tag">বাংলায় সারমর্ম</span> আগের পেপারগুলোর সাথে আমাদের তুলনা: Krieger-এর চেয়ে ৩ গুণ কম ভেন্ডর বায়াস, Yashwant-এর ক্লাউডের চেয়ে ২.৭ গুণ দ্রুত ও ১০০% অফলাইন, Arslan-এর চেয়ে প্রায় অর্ধেক CER, Wang-এর পেপার ইনভয়েসের চেয়ে বেশি অ্যাকুরেসি, আর একই SROIE-তে OCR ছাড়াই LayoutLMv2-এর উপরে (৯৮.০২%)!</div>
+
+<h2>Complete Visual Compendium: All 14 Figures Explained (EN + বাংলা)</h2>
+
+        <div class="fig-card">
+          <div class="card-head"><span class="badge badge-purple">Figure 01 (Methodology)</span> <strong>Overall Three-Phase Research Methodology Architecture</strong> <span class="fname">(methodology_wang_style.png)</span></div>
+          <div class="fig-img-wrap"><img src="file:///e:/University/10th%20sem/research/output/final_paper/figures/methodology_wang_style.png" alt="Overall Three-Phase Research Methodology Architecture"/></div>
+          <div class="en-box"><span class="lang-tag en-tag">Easy English Explanation</span> This is our master system blueprint showing how a raw invoice scan flows strictly left-to-right across three phases: Phase 1 cleans geometry and contrast (scaling, contour analysis, CIELAB CLAHE, Hough deskew); Phase 2 runs our OCR-free Multimodal VLM Pipeline combining Spatial Anchoring [Method 1] and LoRA-adapted VLM Extraction [Method 2]; Phase 3 wraps the output in Symbolic Arithmetic Audit [Method 3], a safety-gated Targeted Visual Patch Re-Query Loop, and ISO 8601 JSON formatting.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলা ব্যাখ্যা</span> এটি আমাদের পুরো সিস্টেমের মেইন আর্কিটেকচার ডায়াগ্রাম। বাম দিক থেকে কাঁচা ইনভয়েসের ছবি ঢোকে: ১ম ধাপে (Image pre-processing) ছবিটা সোজা ও পরিষ্কার হয়; ২য় ধাপে (Multimodal VLM pipeline) কোনো OCR ছাড়াই জোন ভাগ করে (Method 1) LoRA VLM দিয়ে ডেটা পড়া হয় (Method 2); আর ৩য় ধাপে (Post-processing) রুল দিয়ে অডিট করে (Method 3) ভুল ধরলে প্যাস রি-চেক করে নিখুঁত JSON আউটপুট বের হয়।</div>
+        </div>
+        <div class="fig-card">
+          <div class="card-head"><span class="badge badge-purple">Figure 02 (Output Fig 1)</span> <strong>ICDAR 2019 SROIE v2 Dataset Audit &amp; Field Characteristics</strong> <span class="fname">(fig1_dataset_audit_distribution.png)</span></div>
+          <div class="fig-img-wrap"><img src="file:///e:/University/10th%20sem/research/output/final_paper/figures/fig1_dataset_audit_distribution.png" alt="ICDAR 2019 SROIE v2 Dataset Audit &amp; Field Characteristics"/></div>
+          <div class="en-box"><span class="lang-tag en-tag">Easy English Explanation</span> This 3-panel audit proves the quality and difficulty of SROIE v2 before training: (a) almost 100% of train (626) and test (347) receipts contain all four target fields; (b) company names are short (15–35 chars) while store addresses are very long (55–110 chars), explaining why strict exact match is much harder on addresses; (c) receipts average 40–100 printed words.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলা ব্যাখ্যা</span> এই ৩-প্যানেলের গ্রাফটা আমাদের ডেটাসেটের অডিট দেখায়: (a) ট্রেন ও টেস্টের প্রায় ১০০% রিসিটেই ৪টা ফিল্ড আছে; (b) কোম্পানির নাম ছোট (১৫–৩৫ অক্ষর) কিন্তু ঠিকানা অনেক লম্বা (৫৫–১১০ অক্ষর)—তাই ঠিকানায় একটা কমা বাদ পড়লেই Exact Match কমে যায়; (c) প্রতিটি রিসিটে গড়ে ৪০–১০০টি শব্দ থাকে।</div>
+        </div>
+        <div class="fig-card">
+          <div class="card-head"><span class="badge badge-purple">Figure 03 (Output Fig 2)</span> <strong>Leakage-Free Vendor-Stratified Partitioning (Krieger Protocol)</strong> <span class="fname">(fig2_vendor_stratification.png)</span></div>
+          <div class="fig-img-wrap"><img src="file:///e:/University/10th%20sem/research/output/final_paper/figures/fig2_vendor_stratification.png" alt="Leakage-Free Vendor-Stratified Partitioning (Krieger Protocol)"/></div>
+          <div class="en-box"><span class="lang-tag en-tag">Easy English Explanation</span> Shows our zero-leakage dataset split across all 973 receipts: 532 Train (198 vendors, 54.7%), 94 Validation (53 vendors, 9.7%), 253 In-Sample Test from seen merchants (66 vendors, 26.0%), and 94 Out-of-Sample Test from 79 completely unseen long-tail merchants (9.7%). No Out-of-Sample merchant ever appeared in training.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলা ব্যাখ্যা</span> এখানে দেখানো হয়েছে ৯৭৩টা রিসিটকে কীভাবে লিকেজ-ফ্রিভাবে ভাগ করা হয়েছে: ৫৩২টা ট্রেন (১৯৮ দোকান), ৯৪টা ভ্যালিডেশন (৫৩ দোকান), ২৫৩টা পরিচিত দোকানের টেস্ট (In-Sample), আর ৯৪টা সম্পূর্ণ নতুন অচেনা ৭৯টা দোকানের টেস্ট (Out-of-Sample)।</div>
+        </div>
+        <div class="fig-card">
+          <div class="card-head"><span class="badge badge-purple">Figure 04 (Output Fig 3)</span> <strong>Phase 1 Visual Pre-Processing Before vs. After Comparison</strong> <span class="fname">(fig3_preprocessing_comparison.png)</span></div>
+          <div class="fig-img-wrap"><img src="file:///e:/University/10th%20sem/research/output/final_paper/figures/fig3_preprocessing_comparison.png" alt="Phase 1 Visual Pre-Processing Before vs. After Comparison"/></div>
+          <div class="en-box"><span class="lang-tag en-tag">Easy English Explanation</span> Demonstrates Phase 1 on a real scanned receipt: (left) raw scan with wide empty flatbed margins; (center) deskewed and foreground-cropped canvas preserving maximum glyph height; (right) final mild CIELAB L*-channel CLAHE output restoring crisp dark text contrast without harsh binarization artifacts.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলা ব্যাখ্যা</span> একটি আসল রিসিটের ওপর আমাদের Phase 1-এর কাজ দেখাচ্ছে: বামে কাঁচা স্ক্যানে চারপাশে অনেক ফাঁকা সাদা অংশ; মাঝে বাঁকা সোজা করে ও বাড়তি বর্ডার কেটে লেখা বড় করা হয়েছে; ডানে হালকা CIELAB CLAHE করে ঝাপসা লেখা স্পষ্ট করা হয়েছে।</div>
+        </div>
+        <div class="fig-card">
+          <div class="card-head"><span class="badge badge-purple">Figure 05 (Output Fig 4)</span> <strong>Phase 2 Spatial Anchoring [Method 1] Macro-ROI Zones &amp; Crops</strong> <span class="fname">(fig4_spatial_macro_anchors.png)</span></div>
+          <div class="fig-img-wrap"><img src="file:///e:/University/10th%20sem/research/output/final_paper/figures/fig4_spatial_macro_anchors.png" alt="Phase 2 Spatial Anchoring [Method 1] Macro-ROI Zones &amp; Crops"/></div>
+          <div class="en-box"><span class="lang-tag en-tag">Easy English Explanation</span> Illustrates Method 1 on a content-bounded receipt (&#x27;PERNIAGAAN ZHENG HUI&#x27;): the left canvas overlays our four functional anchor bands (Header 0–45%, Address Overlap 5–50%, Table 25–85%, Summary 45–100%), while the right panels show the zoomed crops fed jointly with the full canvas into Qwen2.5-VL.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলা ব্যাখ্যা</span> আমাদের Method 1 কীভাবে কাজ করে তা দেখাচ্ছে: বামের মূল রিসিটে ৪টা রঙিন ড্যাশ বক্স দিয়ে হেডার (উপরের ৪৫%), ঠিকানা, টেবিল ও সামারি টোটাল (নিচের ৫৫%) চিহ্নিত করা হয়েছে, আর ডানে ওই জুম করা ক্রপগুলো দেখানো হয়েছে যেগুলো VLM-এ ইনপুট হিসেবে যায়।</div>
+        </div>
+        <div class="fig-card">
+          <div class="card-head"><span class="badge badge-purple">Figure 06 (Output Fig 5)</span> <strong>Multi-Epoch PEFT LoRA Training &amp; Validation Convergence</strong> <span class="fname">(fig5_training_validation_curves.png)</span></div>
+          <div class="fig-img-wrap"><img src="file:///e:/University/10th%20sem/research/output/final_paper/figures/fig5_training_validation_curves.png" alt="Multi-Epoch PEFT LoRA Training &amp; Validation Convergence"/></div>
+          <div class="en-box"><span class="lang-tag en-tag">Easy English Explanation</span> Tracks our 4-epoch Kaggle T4 run (268 steps, 200 min): (a) validation loss hits its minimum at Epoch 2 (0.0365) then rises in Epochs 3–4 as training loss drops to 0.0078 (overfitting proof); (b) noisy mini-batch step loss smoothed steadily under the cosine LR schedule; (c) validation Macro-F1 stays ~99% while validation exact match peaks early and softens after Epoch 2.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলা ব্যাখ্যা</span> আমাদের ৪ ইপকের ট্রেনিং কার্ভ: (a) ২য় ইপকে ভ্যালিডেশন লস সবচেয়ে কম (০.০৩৬৫) ছিল, ৩-৪ ইপকে ট্রেনিং লস কমলেও ভ্যালিডেশন লস বেড়ে গেছে—মানে ওভারফিটিং শুরু হয়েছিল, তাই ২য় ইপকের সেরা মডেল রাখা হয়েছে; (b) ২৬৮ স্টেপে লার্নিং রেট কসাইন কার্ভে কমেছে আর লস স্মুথভাবে নেমেছে; (c) ভ্যালিডেশন F1 প্রায় ৯৯%-এ স্থির ছিল।</div>
+        </div>
+        <div class="fig-card">
+          <div class="card-head"><span class="badge badge-purple">Figure 07 (Output Fig 6)</span> <strong>Non-Parametric Bootstrap 95% Confidence Intervals (1,000 Resamples)</strong> <span class="fname">(fig6_bootstrap_confidence_intervals.png)</span></div>
+          <div class="fig-img-wrap"><img src="file:///e:/University/10th%20sem/research/output/final_paper/figures/fig6_bootstrap_confidence_intervals.png" alt="Non-Parametric Bootstrap 95% Confidence Intervals (1,000 Resamples)"/></div>
+          <div class="en-box"><span class="lang-tag en-tag">Easy English Explanation</span> Plots mean Macro-F1 with 95% Bootstrap error bars for Seen (blue) vs. Unseen (orange) merchants across Conditions A, B, C, and D. Notice two clean facts: (1) Condition C and D intervals sit clearly above Condition A and B with no overlap on In-Sample and Combined splits; (2) Out-of-Sample bars have slightly wider uncertainty because n=94 is smaller than n=253.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলা ব্যাখ্যা</span> ১,০০০ বার বুটস্ট্র্যাপ করে ৯৫% কনফিডেন্স ইন্টারভাল দেখানো হয়েছে (নীল = পরিচিত দোকান, কমলা = অচেনা দোকান)। পরিষ্কার দেখা যাচ্ছে Cond C ও D-এর স্কোর বেসলাইন A ও B-এর চেয়ে অনেক উপরে এবং ওভারল্যাপ করে না—মানে উন্নতিটা স্ট্যাটিসটিক্যালি পাকা।</div>
+        </div>
+        <div class="fig-card">
+          <div class="card-head"><span class="badge badge-purple">Figure 08 (Output Fig 7)</span> <strong>In-Sample vs. Out-of-Sample Benchmark &amp; Vendor Layout Bias Gap (ΔF1)</strong> <span class="fname">(fig7_benchmark_and_layout_gap.png)</span></div>
+          <div class="fig-img-wrap"><img src="file:///e:/University/10th%20sem/research/output/final_paper/figures/fig7_benchmark_and_layout_gap.png" alt="In-Sample vs. Out-of-Sample Benchmark &amp; Vendor Layout Bias Gap (ΔF1)"/></div>
+          <div class="en-box"><span class="lang-tag en-tag">Easy English Explanation</span> Left panel compares Seen vs. Unseen Macro-F1: Cond B drops to 0.940/0.859 without LoRA, while Cond C &amp; D jump to 0.980/0.923. Right panel plots the exact Vendor Layout Bias Gap ΔF1 = F1_in − F1_out: Cond B widens bias to +0.081, whereas LoRA shrinks bias down to +0.056 (Cond C) and +0.057 (Cond D), outperforming raw Cond A (+0.069).</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলা ব্যাখ্যা</span> বামের চার্টে পরিচিত বনাম অচেনা দোকানের F1 দেখানো হয়েছে (Cond D-তে ০.৯৮০ ও ০.৯২৩)। ডানের লাল চার্টে দেখানো হয়েছে Vendor Layout Bias Gap (ΔF1): LoRA ছাড়া Cond B-তে বায়াস বেড়ে +0.081 হয়েছিল, কিন্তু LoRA চালানোর পর তা কমে +0.057-এ নেমে এসেছে।</div>
+        </div>
+        <div class="fig-card">
+          <div class="card-head"><span class="badge badge-purple">Figure 09 (Output Fig 8)</span> <strong>Entity-Level Macro-F1 Heatmap Across All Tiers &amp; Splits</strong> <span class="fname">(fig8_field_level_heatmap.png)</span></div>
+          <div class="fig-img-wrap"><img src="file:///e:/University/10th%20sem/research/output/final_paper/figures/fig8_field_level_heatmap.png" alt="Entity-Level Macro-F1 Heatmap Across All Tiers &amp; Splits"/></div>
+          <div class="en-box"><span class="lang-tag en-tag">Easy English Explanation</span> Color-coded matrix showing exact F1 for Company, Date, Address, and Total across all conditions and splits. Dark green dominates the bottom rows (Cond C &amp; D, 0.95–0.99 across almost every cell), while the sole lighter cell (0.862 Out-of-Sample Company) immediately pinpoints unseen brand-vs.-legal naming ambiguity.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলা ব্যাখ্যা</span> সব কন্ডিশন ও স্প্লিটে ৪টা ফিল্ডের F1 স্কোরের হিটম্যাপ। নিচের Cond C ও D-এর ঘরগুলো গাঢ় সবুজ (০.৯৫–০.৯৯)—শুধু অচেনা দোকানের Company-র ঘরটা একটু হালকা (০.৮৬২), যা আমাদের বাকি থাকা একমাত্র বড় চ্যালেঞ্জকে পরিষ্কার দেখায়।</div>
+        </div>
+        <div class="fig-card">
+          <div class="card-head"><span class="badge badge-purple">Figure 10 (Output Fig 9)</span> <strong>Condition D Multi-Metric Profile Per Field (Combined n = 347)</strong> <span class="fname">(fig9_per_field_metrics.png)</span></div>
+          <div class="fig-img-wrap"><img src="file:///e:/University/10th%20sem/research/output/final_paper/figures/fig9_per_field_metrics.png" alt="Condition D Multi-Metric Profile Per Field (Combined n = 347)"/></div>
+          <div class="en-box"><span class="lang-tag en-tag">Easy English Explanation</span> Compares five metrics (Precision, Recall, NES F1, Strict Exact Match, Mean NES) side-by-side for each field in our final Condition D. Company, Date, and Total keep all five bars high (0.88–0.99), while Address visually highlights the exact gap between NES F1 (0.963) and Strict EM (0.611) caused by minor punctuation drift on long street strings.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলা ব্যাখ্যা</span> আমাদের ফাইনাল Cond D মডেলে প্রতিটি ফিল্ডের ৫টি মেট্রিক একসাথে দেখানো হয়েছে। Company, Date, Total-এ সব বারই অনেক উঁচু (০.৮৮–০.৯৯), আর Address-এ শুধু বেগুনি বারটা (Strict EM = ০.৬১১) নিচে—কারণ লম্বা ঠিকানায় একটা কমা বাদ পড়লেই Exact Match কমে যায়, যদিও আসল লেখা ৯৬.৩% সঠিক।</div>
+        </div>
+        <div class="fig-card">
+          <div class="card-head"><span class="badge badge-purple">Figure 11 (Output Fig 10)</span> <strong>Accuracy vs. Inference Latency Pareto Trade-Off (Tesla T4 FP16)</strong> <span class="fname">(fig10_latency_vs_performance.png)</span></div>
+          <div class="fig-img-wrap"><img src="file:///e:/University/10th%20sem/research/output/final_paper/figures/fig10_latency_vs_performance.png" alt="Accuracy vs. Inference Latency Pareto Trade-Off (Tesla T4 FP16)"/></div>
+          <div class="en-box"><span class="lang-tag en-tag">Easy English Explanation</span> Maps mean inference time (seconds/receipt) against Combined Macro-F1 across all 5 tiers: Abl B0 is a cheap zero-shot win (+0.012 F1 for only +0.15s); Cond B is strictly dominated (slower AND lower F1); Cond C &amp; D achieve the peak frontier (0.9647 F1 at 11.12s, with Phase 3 adding an invisible +0.018s).</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলা ব্যাখ্যা</span> এখানে স্পিড (সেকেন্ড) বনাম অ্যাকুরেসি (F1)-এর ট্রেড-অফ দেখানো হয়েছে: Abl B0 মাত্র ০.১৫ সেকেন্ড বাড়িয়েই ভালো গেইন দিয়েছে; Cond B ধীরও হয়েছে আবার অ্যাকুরেসিও কমেছে; আর Cond C ও D সর্বোচ্চ ০.৯৬৪৭ F1 পেয়েছে ১১.১২ সেকেন্ডে (Phase 3 যোগ করেছে মাত্র ০.০১৮ সেকেন্ড)।</div>
+        </div>
+        <div class="fig-card">
+          <div class="card-head"><span class="badge badge-purple">Figure 12 (Output Fig 11)</span> <strong>Eleven-Class Error Taxonomy Shift (Cond A Baseline vs. Cond D Full)</strong> <span class="fname">(fig11_error_taxonomy_distribution.png)</span></div>
+          <div class="fig-img-wrap"><img src="file:///e:/University/10th%20sem/research/output/final_paper/figures/fig11_error_taxonomy_distribution.png" alt="Eleven-Class Error Taxonomy Shift (Cond A Baseline vs. Cond D Full)"/></div>
+          <div class="en-box"><span class="lang-tag en-tag">Easy English Explanation</span> Compares error counts across 11 fine-grained categories on 347 receipts: orange = Cond A, blue = Cond D. Excluding the tall blue &#x27;Date Superficial Format Difference Only&#x27; bar (36→322, which is intentional ISO 8601 standardization), Cond D shrinks EVERY genuine error class—Missing Fields (2→0), Cash/Subtotal Confusion (4→2), Vendor Hallucinations (62→39), Address Drift (174→135), and Thermal Ink Fade (106→85).</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলা ব্যাখ্যা</span> ৩৪৭টা রিসিটের ১১ ধরনের এরর তুলনা (কমলা = Cond A, নীল = Cond D)। &#x27;Date Superficial Format&#x27; বারটা লম্বা হওয়ার কারণ আমরা ইচ্ছাকৃতভাবে ISO 8601 ফরম্যাট দিয়েছি। বাকি সব আসল এরর (মিসিং ফিল্ড, ভুল কোম্পানি, ঠিকানার ড্রাফট, ঝাপসা কালি) Cond D-তে স্পষ্টভাবে কমেছে।</div>
+        </div>
+        <div class="fig-card">
+          <div class="card-head"><span class="badge badge-purple">Figure 13 (Output Fig 12)</span> <strong>Qualitative Sample Receipts: Ground Truth vs. Baseline vs. Full Pipeline</strong> <span class="fname">(fig12_sample_prediction_vs_gt.png)</span></div>
+          <div class="fig-img-wrap"><img src="file:///e:/University/10th%20sem/research/output/final_paper/figures/fig12_sample_prediction_vs_gt.png" alt="Qualitative Sample Receipts: Ground Truth vs. Baseline vs. Full Pipeline"/></div>
+          <div class="en-box"><span class="lang-tag en-tag">Easy English Explanation</span> Visual side-by-side audit of real SROIE test scans contrasting Ground Truth against raw Cond A and full Cond D predictions—showing both a clean 4/4 exact extraction and a challenging low-contrast unseen-vendor case where Total and Date remain exact even when the header banner is ambiguous.</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলা ব্যাখ্যা</span> আসল রিসিটের ছবির পাশে সঠিক উত্তর (GT), বেসলাইন Cond A এবং আমাদের ফাইনাল Cond D-এর আউটপুট দেখানো হয়েছে—যেখানে একদিকে নিখুঁত ৪/৪ সাকসেস এবং অন্যদিকে কঠিন অচেনা রিসিটের চ্যালেঞ্জ দুটোই সৎভাবে তুলে ধরা হয়েছে।</div>
+        </div>
+        <div class="fig-card">
+          <div class="card-head"><span class="badge badge-purple">Figure 14 (Output Fig 13)</span> <strong>Three-Panel Diagnostic Confusion Matrices (1,388 Test Fields)</strong> <span class="fname">(fig13_confusion_matrices.png)</span></div>
+          <div class="fig-img-wrap"><img src="file:///e:/University/10th%20sem/research/output/final_paper/figures/fig13_confusion_matrices.png" alt="Three-Panel Diagnostic Confusion Matrices (1,388 Test Fields)"/></div>
+          <div class="en-box"><span class="lang-tag en-tag">Easy English Explanation</span> Evaluates all 1,388 field predictions (347×4): (a) Condition D 4-class outcomes showing 1,167 Exact, 172 Near, 49 Wrong, and 0 Missing fields; (b) strict binary entity detection matrix; (c) Phase 3 Symbolic Audit diagnostic matrix on Cond C (TP=1, FP=2, FN=221, TN=1,164 → 99.83% specificity, 0 regressions, documenting the 4-field recall limit honestly).</div>
+          <div class="bn-box"><span class="lang-tag bn-tag">সহজ বাংলা ব্যাখ্যা</span> মোট ১,৩৮৮টি ফিল্ডের ৩-প্যানেল কনফিউশন ম্যাট্রিক্স: (a) Cond D-তে ১,১৬৭টি একদম Exact, ১৭২টি সামান্য পার্থক্য (Near), মাত্র ৪৯টি ভুল, আর মিসিং ০টি; (b) বাইনারি এনটিটি ডিটেকশন; (c) Phase 3 অডিটের ডায়াগনস্টিক ম্যাট্রিক্স (৯৯.৮৩% স্পেসিফিসিটি, ১টি নিশ্চিত রেসকিউ, ০টি রিগ্রেশন)।</div>
+        </div>
+
+</body>
+</html>

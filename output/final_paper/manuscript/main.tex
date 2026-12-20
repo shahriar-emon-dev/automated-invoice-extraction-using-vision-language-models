@@ -1,0 +1,559 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\graphicspath{{../figures/}}
+
+\title{Multimodal Invoice Information Extraction via Visual Pre-Processing, Spatial Anchoring, Parameter-Efficient Vision-Language Modeling, and Symbolic Verification}
+
+\author{Emon~Hossain,~\IEEEmembership{[Affiliation Placeholder]},
+        Md.~Nasim~Hossain,~\IEEEmembership{[Affiliation Placeholder]},
+        and~Lamia~Akter,~\IEEEmembership{[Affiliation Placeholder]}%
+\thanks{E. Hossain, M. N. Hossain, and L. Akter are with [Department Name Placeholder], [Institution Name Placeholder], [City, Country Placeholder] (e-mail: [email1@placeholder.edu]; [email2@placeholder.edu]; [email3@placeholder.edu]). ORCID IDs: [Placeholders].}%
+\thanks{Manuscript prepared for IEEE journal submission. All experiments were executed on Kaggle GPU accelerators using publicly available ICDAR 2019 SROIE v2 data and open-weight vision-language backbones.}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Automated information extraction from commercial invoices and scanned receipts remains an unresolved bottleneck in enterprise accounting workflows. Unlike standardized digital forms, real-world financial documents combine unconstrained vendor layouts, variable scan quality, and dense numerical regions in which a single misread glyph or misaligned field compromises downstream ledger reconciliation. Conventional two-stage optical character recognition pipelines propagate low-level transcription errors into rigid token classifiers and suffer pronounced generalization degradation on previously unseen long-tail suppliers, whereas proprietary cloud-hosted generative parsers incur high latency and lack deterministic consistency guarantees. This paper presents an end-to-end, OCR-free multimodal framework organized into three coupled processing phases: visual image pre-processing for geometric normalization and contrast restoration; a multimodal vision-language pipeline uniting structural spatial anchoring with schema-guided, parameter-efficiently adapted vision-language extraction; and a deterministic post-processing stage integrating symbolic arithmetic auditing, a safety-gated targeted visual patch re-query loop, and canonical ISO~8601 schema validation. Evaluated under a leakage-free, vendor-stratified experimental protocol separating recurring merchants from unseen long-tail suppliers, the study isolates the individual and synergistic contributions of visual pre-processing, spatial anchoring, low-rank multimodal adaptation, and post-hoc verification. By pairing open-weight visual language modeling with explicit structural grounding and auditable rule-based validation, this research advances transparent, reproducible, and layout-resilient financial document intelligence deployable outside proprietary cloud ecosystems.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Automated invoice information extraction, visual document understanding, vision-language models, spatial anchoring, low-rank adaptation (LoRA), symbolic arithmetic verification, vendor layout bias, SROIE.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\label{sec:intro}
+
+Accounts payable automation, tax auditing, and enterprise resource planning rely on transforming heterogeneous paper receipts and commercial invoices into structured, machine-verifiable records containing supplier identity, transaction date, billing or store address, itemized charges, and payable totals. Although document analysis has matured rapidly alongside deep learning, financial documents pose stricter reliability requirements than general optical text reading. In enterprise bookkeeping, a single substituted digit in a payable total, an inverted day--month calendar string, or a truncated merchant address disrupts automated matching against purchase orders and requires costly manual intervention \cite{saout2024overview,arslan2022end}.
+
+Extracting structured data reliably from real-world invoices is difficult because visual appearance and semantic structure vary independently across issuers. Unlike standardized government forms, commercial invoices follow no universal spatial template: vendors freely reposition logos, tax registration identifiers, transaction dates, multi-line addresses, currency symbols, and summary totals across the page. Physical scanning and thermal printing compound this layout entropy through rotational skew, wide blank flatbed borders that shrink printed typography during resizing, faded thermal ink, and background speckle \cite{arslan2022end,wang2026invoiveocr}. At enterprise scale, incoming invoice streams also obey a heavy-tailed vendor distribution in which a small core of recurring suppliers accounts for many documents while hundreds of infrequent long-tail vendors appear rarely or for the first time at deployment \cite{krieger2023automated}.
+
+Contemporary research has pursued three dominant paradigms to address these challenges, yet each exhibits fundamental structural limitations documented in the literature. First, classical OCR-driven pipelines pair image enhancement with dedicated text detection, optical recognition, and rule-based or regex parsing. Arslan \cite{arslan2022end} showed on Turkish e-archive invoices that isolating the foreground document region before scaling, detecting tables via YOLOv5, and domain-tuning Tesseract substantially reduce character errors, while Wang et al. \cite{wang2026invoiveocr} demonstrated on Chinese power-grid invoices that image scaling, adaptive binarization, noise filtering, and geometric skew rectification sharply improve deep scene-text OCR accuracy on paper tickets. Even when carefully engineered, however, open-loop OCR pipelines cannot recover once degraded glyphs are misread, and keyword-driven post-processing struggles whenever supplier terminology or layout shifts.
+
+Second, layout-aware multimodal transformers—including LayoutLM \cite{xu2020layoutlm}, LayoutLMv2 \cite{xu2021layoutlmv2}, PICK \cite{yu2021pick}, TRIE \cite{zhang2020trie}, and LAMBERT \cite{garncarek2021lambert}—advanced key information extraction on standard scanned receipt benchmarks such as ICDAR 2019 SROIE \cite{huang2019icdar2019} by jointly encoding OCR tokens and two-dimensional bounding coordinates. Crucially, Krieger et al. \cite{krieger2023automated} exposed a major evaluation blind spot across these token-classification architectures: standard random train--test splits mask severe \emph{vendor layout bias}. Under strict vendor-disjoint cross-validation on German enterprise invoices, even pretrained LayoutLM suffered a steep Macro-F1 collapse on unseen suppliers, while grid- and graph-based models deteriorated far more severely.
+
+Third, schema-guided generative large language model (LLM) extractors bypass brittle coordinate templates through broad semantic reasoning. Yashwant et al. \cite{yashwant2025invoice} benchmarked an open-source OCR parser (Docling) against a cloud-hosted LLM extractor (LlamaExtractor) on multilingual invoices, confirming substantial field-accuracy gains for generative extraction. Yet proprietary cloud APIs incur high per-page latency, raise data-privacy and reproducibility barriers for financial records, and still exhibit unverified mathematical discrepancies. This mirrors the broader gap highlighted in Saout et al.'s \cite{saout2024overview} comprehensive survey of invoice extraction and ETL workflows, which emphasized that cross-vendor generalization and explicit financial consistency verification remain poorly integrated across existing systems.
+
+Recent OCR-free document transformers such as Donut \cite{kim2022donut} and instruction-tuned Vision-Language Models (VLMs) such as \texttt{Qwen2.5-VL} \cite{bai2025qwen25vl} offer a compelling alternative by mapping raw document pixels directly to structured JSON without intermediate OCR engines. Coupled with Parameter-Efficient Fine-Tuning via Low-Rank Adaptation (LoRA) \cite{hu2022lora}, compact open-weight VLMs can be specialized on modest GPU resources. Synthesizing \cite{krieger2023automated,yashwant2025invoice,saout2024overview,arslan2022end,wang2026invoiveocr} nevertheless reveals a clear research gap: prior work has not unified geometric visual pre-processing, structural spatial anchoring, parameter-efficiently adapted open-weight VLM extraction, and deterministic symbolic verification with targeted visual re-querying—nor evaluated each module systematically under a vendor-stratified protocol separating seen and unseen long-tail suppliers.
+
+Motivated by this gap, we investigate the three-phase multimodal invoice extraction architecture illustrated in Fig.~\ref{fig:methodology}:
+\begin{enumerate}
+  \item \textbf{Image Pre-processing:} Visual conditioning encompassing image scaling and normalization, adaptive grayscale analysis, noise filtering and contrast optimization, and geometric skew rectification.
+  \item \textbf{Multimodal VLM Pipeline:} Coupling \emph{Spatial Anchoring (Method~1)} across functional invoice zones (header, buyer/billing block, table grid boundary, and summary totals box) with \emph{VLM Extraction (Method~2)} via a parameter-efficiently adapted open-weight vision-language model, schema-guided decoding, token spatial grounding, and relational parsing.
+  \item \textbf{Post-processing:} Enforcing deterministic validation through \emph{Symbolic Arithmetic Audit (Method~3)}, a safety-gated \emph{Targeted Visual Patch Re-Query Loop}, \emph{Field Validation and Formatting (ISO~8601)}, and \emph{Structured Data Output (Validated JSON)}.
+\end{enumerate}
+
+The objectives of this study are to (i) operationalize this three-phase architecture on an open-weight \texttt{Qwen2.5-VL-3B-Instruct} backbone without external OCR, (ii) quantify the isolated and combined impact of visual pre-processing, spatial anchoring, multi-epoch LoRA adaptation, and deterministic post-processing via controlled five-tier ablation on ICDAR 2019 SROIE v2 \cite{huang2019icdar2019}, (iii) measure cross-vendor generalization under Krieger et al.'s \cite{krieger2023automated} leakage-free supplier stratification, and (iv) audit the practical boundary between syntactic validation and line-item arithmetic conservation on four-field receipt benchmarks. Our primary contributions are:
+\begin{itemize}
+  \item An auditable, OCR-free implementation of the three-phase methodology in Fig.~\ref{fig:methodology}, transparently documenting how each conceptual module maps to concrete vision-language execution on SROIE v2.
+  \item A controlled five-tier ablation with strict \texttt{disable\_adapter()} weight isolation, demonstrating an empirically important negative finding—un-tuned multi-view spatial anchoring slightly degrades zero-shot VLM extraction, whereas multi-epoch LoRA adaptation on identical multi-view inputs unlocks highly significant improvements on both seen and unseen long-tail vendors.
+  \item Rigorous multi-metric and statistical validation combining NES Macro-F1, strict normalized exact match, document exact accuracy, CER, WER, monetary MAE/RMSE, Bootstrap 95\% confidence intervals, and paired McNemar and Wilcoxon tests.
+  \item An explicit confusion-matrix and error-taxonomy audit of deterministic post-processing and visual patch re-querying, establishing zero-regression rescue behavior while candidly documenting the scope boundary of accounting conservation on four-field receipt annotations.
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+Table~\ref{tab:lit_comp} synthesizes the five primary studies reviewed in this research alongside our empirical study, with every published figure verified verbatim against the source manuscripts.
+
+\begin{table*}[!t]
+\centering
+\caption{Comparative Synthesis of Primary Reference Literature and This Study (Verbatim Verified Values)}
+\label{tab:lit_comp}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{@{}p{2.25cm}p{3.65cm}p{3.05cm}p{3.15cm}p{2.05cm}p{2.55cm}@{}}
+\toprule
+\textbf{Study} & \textbf{Architecture / OCR} & \textbf{Dataset \& Protocol} & \textbf{Reported Performance} & \textbf{Math / Rule Audit} & \textbf{Key Limitation} \\
+\midrule
+Krieger et al. (2023) \cite{krieger2023automated} &
+Tesseract 4.0 + LayoutLM v1, RF, BERTgrid, GCN, Chargrid, GAT-BiLSTM-CRF &
+1,059 German enterprise invoices (259 suppliers, 14 classes); 9-fold vendor-disjoint CV &
+LayoutLM Macro F1: 87.61\% In, 70.19\% Out (Gap 17.42\%) &
+None &
+OCR error cascade; $-17.4\%$ to $-43.0\%$ unseen-vendor drop \\
+\midrule
+Yashwant et al. (2025) \cite{yashwant2025invoice} &
+Docling v2.48.0 (OCR+regex) vs.\ LlamaExtractor (LlamaCloud LLM) &
+102 custom multilingual invoices (PDF/JPEG, zero-shot) &
+Docling 63\% (10\,s/p) vs.\ LlamaExtractor 94\% (30\,s/p) &
+20\% (Docling) / 5\% (LLM) math errors &
+Proprietary cloud API; 30\,s latency; 5\% math error rate \\
+\midrule
+Saout et al. (2024) \cite{saout2024overview} &
+Survey: OCR, NER, TSR, GNNs, hypergraph CSP, VLMs &
+Reviews SROIE, CORD, FUNSD, RVL-CDIP, MIDD, TableBank &
+Survey article (zero empirical benchmarks) &
+Conceptual ETL checks &
+No empirical multimodal implementation \\
+\midrule
+Arslan (2022) \cite{arslan2022end} &
+Margin ROI + YOLOv5 table det.\ + fine-tuned Tesseract 4.0 (TTUR) + regex &
+5,306 Turkish e-archive invoices (957 train / 240 test scanned, 7 fields) &
+YOLOv5 98.07 mAP; TTUR 94.74\% F1, 90.98\% Acc, 5.44\% CER &
+Format regex correction only &
+Fixed Turkish keywords; private corpus; no VLM \\
+\midrule
+Wang et al. (2026) \cite{wang2026invoiveocr} &
+InvoiceOCR: scaling, Otsu/Sauvola, Hough + EAST/DB/SAST + CRNN/RARE/SRN &
+6,349 Chinese power-grid invoices (4,618 elec., 1,731 paper; 7:2:1 split) &
+Paper 82\% (SAST 85\%), Elec.\ 96\% (DB/SAST 98\%); prep $+20\%$ &
+Format regex only &
+Scene-text OCR only; no layout transformer or VLM \\
+\midrule
+\textbf{This Study (Ours)} &
+\textbf{OCR-free Qwen2.5-VL-3B: Pre-proc.\ + Spatial Anchor + LoRA VLM + Audit/Re-Query} &
+\textbf{ICDAR 2019 SROIE v2 ($n=347$ stratified: 253 In, 94 Out)} &
+\textbf{96.47\% Comb.\ F1 (In 98.02\%, Out 92.29\%, Gap 5.74\%), 84.08\% EM, 2.80\% CER} &
+\textbf{Symbolic audit + re-query (99.42\% ACPR, 0 reg.)} &
+\textbf{SROIE 4-field GT lacks line-item/tax annotations} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{OCR-Driven Pipelines and Visual Pre-Processing}
+Production invoice engines have historically paired geometric image conditioning with dedicated text detectors and recognizers. Arslan \cite{arslan2022end} constructed an end-to-end system across 5,306 Turkish e-archive invoices (957 training, 240 scanned test documents). Detecting the foreground invoice contour before resizing prevented wide scan margins from shrinking glyph resolution; replacing morphological table detection with YOLOv5 raised table mAP from 95.64 to 98.07 (0.27\,s/invoice on CPU), while domain-tuned Tesseract 4.0 (TTUR) lowered mean CER across seven fields from 10.38\% to 5.44\%, yielding 94.74\% F-Score and 90.98\% accuracy after rule-based correction. Extraction remained coupled to language-specific template keywords.
+
+Wang et al. \cite{wang2026invoiveocr} evaluated deep scene-text OCR (InvoiceOCR) on 6,349 Chinese power-grid invoices (4,618 electronic, 1,731 paper). Organizing their pipeline into explicit image pre-processing, deep text detection/recognition, and post-processing modules, they demonstrated that sequential scaling, adaptive binarization (Otsu/Sauvola), Gaussian denoising, and Hough skew rectification improved paper-invoice recognition from 0.62 to 0.82 (electronic: 0.74 to 0.96). Even with DB and SAST detectors paired with SRN recognizers, paper accuracy plateaued at 0.82--0.85 because scene-text OCR lacks global semantic modeling of invoice fields.
+
+\subsection{Layout-Aware Transformers and Vendor Layout Bias}
+Multimodal token classifiers—including LayoutLM \cite{xu2020layoutlm}, LayoutLMv2 \cite{xu2021layoutlmv2}, PICK \cite{yu2021pick}, TRIE \cite{zhang2020trie}, and LAMBERT \cite{garncarek2021lambert}—achieved 95.24\% to 98.17\% entity F1 on the standard unstratified SROIE benchmark using external OCR word boxes (summarized in Table~1 of \cite{krieger2023automated}). Krieger et al. \cite{krieger2023automated} challenged conventional random-split evaluation on 1,059 German enterprise invoices from 259 suppliers (14 classes) under vendor-disjoint 9-fold cross-validation using Tesseract 4.0 OCR without post-processing. Even pretrained LayoutLM v1 dropped from 87.61\% in-sample Macro-F1 to 70.19\% out-of-sample ($\Delta\mathrm{F1}=17.42\%$), while Random Forest (82.88\% to 39.89\%), Chargrid (79.91\% to 37.85\%), GCN (79.48\% to 46.61\%), BERTgrid (78.91\% to 47.04\%), and GAT+BiLSTM-CRF (64.90\% to 28.25%) suffered larger collapses. Saout et al. \cite{saout2024overview} formalized invoice semantics via a UML schema and ETL taxonomy, highlighting vendor heterogeneity, table parsing complexity, and the scarcity of accounting validation checks across existing datasets.
+
+\subsection{OCR-Free Vision-Language Models and Research Positioning}
+OCR-free document transformers such as Donut \cite{kim2022donut} and general-purpose VLMs \cite{bai2025qwen25vl} remove intermediate OCR text bottlenecks. Yashwant et al. \cite{yashwant2025invoice} compared open-source Docling v2.48.0 against cloud LlamaExtractor across 102 multilingual invoices: LlamaExtractor reached 94\% field accuracy and 93\% schema consistency versus Docling's 63\% and 80\%, yet required 30\,s/page via a proprietary API and exhibited a 5\% mathematical validation error rate (vs.\ 20\% for Docling). Our research bridges these gaps by structuring an open-weight, locally fine-tuned VLM into the three-phase pre-processing, spatial-anchoring VLM, and symbolic post-processing architecture shown in Fig.~\ref{fig:methodology}, audited rigorously under vendor stratification.
+
+\section{Research Methodology}
+\label{sec:methodology}
+
+\subsection{Overall Three-Phase Architecture}
+Fig.~\ref{fig:methodology} presents the complete architecture of our automated invoice extraction methodology. Modeled as a clean three-phase sequential pipeline transforming an unconstrained raw invoice scan $\mathbf{I}_{\mathrm{raw}}$ into an annotated, schema-validated JSON record $\hat{\mathbf{Y}}$, the framework separates visual conditioning, multimodal extraction, and deterministic verification into three modular blocks:
+\begin{equation}
+\label{eq:pipeline}
+\Psi(\mathbf{I}_{\mathrm{raw}}) = \Phi_{\mathrm{post}} \circ \Phi_{\mathrm{vlm}} \circ \Phi_{\mathrm{pre}}(\mathbf{I}_{\mathrm{raw}}),
+\end{equation}
+where $\Phi_{\mathrm{pre}}$ denotes \textbf{Image Pre-processing}, $\Phi_{\mathrm{vlm}}$ denotes the \textbf{Multimodal VLM Pipeline} integrating \emph{Spatial Anchoring (Method~1)} and \emph{VLM Extraction (Method~2)}, and $\Phi_{\mathrm{post}}$ denotes \textbf{Post-processing} integrating \emph{Symbolic Arithmetic Audit (Method~3)}, the \emph{Targeted Visual Patch Re-Query Loop}, \emph{Field Validation and Formatting (ISO~8601)}, and \emph{Structured Data Output (Validated JSON)}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{methodology_wang_style.png}
+\caption{Overall three-phase research methodology architecture transforming raw invoice scans into localized, validated structured JSON via (1)~Image Pre-processing, (2)~Multimodal VLM Pipeline integrating Spatial Anchoring [Method~1] and VLM Extraction [Method~2], and (3)~Post-processing integrating Symbolic Arithmetic Audit [Method~3], Targeted Visual Patch Re-Query Loop, Field Validation and Formatting (ISO~8601), and Structured Data Output.}
+\label{fig:methodology}
+\end{figure*}
+
+\subsection{Phase 1: Image Pre-Processing ($\Phi_{\mathrm{pre}}$)}
+Inspired by visual conditioning insights from \cite{arslan2022end,wang2026invoiveocr}, Phase~1 standardizes raw document images through four sequential operations shown in the left block of Fig.~\ref{fig:methodology}:
+\begin{enumerate}
+  \item \textbf{Image Scaling and Normalization:} Detects the foreground ink boundary (with a 2.5\% safety border and minimum 15\% foreground-area guard) to trim blank scanner margins before aspect-preserving resolution scaling, preventing flatbed borders from compressing printed characters \cite{arslan2022end}.
+  \item \textbf{Adaptive Grayscale Binarization:} Computes grayscale luminance and adaptive thresholding/edge masks to isolate foreground text contours and dominant horizontal baselines cleanly under uneven thermal illumination. Crucially, while grayscale/binary analysis drives margin bounding and skew estimation, the VLM receives the restored RGB canvas rather than destructively binarized bitmaps so faint ink strokes remain legible.
+  \item \textbf{Noise Filtering and Contrast Optimization:} Applies mild LAB-space Contrast Limited Adaptive Histogram Equalization (CLAHE, clip limit 1.5, $8\times 8$ tile grid) to enhance luminance contrast on faded thermal receipts without amplifying color noise.
+  \item \textbf{Geometric Skew Rectification:} Estimates document tilt via probabilistic Hough line detection over horizontal edges ($|\theta_i|\le 15^\circ$), applying median affine rotation strictly under a consensus guard ($\ge 3$ lines with angular dispersion $\sigma_\theta < 5^\circ$ and $0.5^\circ \le |\tilde{\theta}| \le 12^\circ$) to prevent erroneous rotation on borderless layouts.
+\end{enumerate}
+
+\subsection{Phase 2: Multimodal VLM Pipeline ($\Phi_{\mathrm{vlm}}$)}
+The central block of Fig.~\ref{fig:methodology} unites two complementary components inside a single OCR-free multimodal stage:
+
+\subsubsection{Spatial Anchoring [Method~1]}
+Commercial invoices organize fields into four recurring functional zones represented in Fig.~\ref{fig:methodology}: (i)~\textbf{Header Anchor Zone} (vendor name, invoice title, metadata), (ii)~\textbf{Buyer / Billing Block} (store or customer address and contact details), (iii)~\textbf{Table Grid Boundary} (itemized descriptions, quantities, unit prices), and (iv)~\textbf{Summary Totals Box} (subtotals, tax lines, and grand total payable). Because rigid single-zone cropping risks amputating entities whose vertical position shifts across merchants (for example, dates printed below line items), our SROIE implementation realizes spatial anchoring through synchronized global--local multi-view conditioning over the preprocessed canvas $\mathbf{I}_{\mathrm{pre}}$ of dimensions $(W', H')$:
+\begin{align}
+\label{eq:multiview}
+\mathbf{V}_1 &= \mathrm{Resize}(\mathbf{I}_{\mathrm{pre}}, 768), \nonumber\\
+\mathbf{V}_2 &= \mathrm{Resize}(\mathbf{I}_{\mathrm{pre}}[0 : 0.45H'], 448), \\
+\mathbf{V}_3 &= \mathrm{Resize}(\mathbf{I}_{\mathrm{pre}}[0.45H' : H'], 448). \nonumber
+\end{align}
+View $\mathbf{V}_1$ retains full-page layout context, $\mathbf{V}_2$ magnifies the header and billing/address zones, and $\mathbf{V}_3$ magnifies the lower table and summary totals box (Fig.~\ref{fig:prep_anchor}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.49\textwidth]{fig3_preprocessing_comparison.png}\hfill
+\includegraphics[width=0.49\textwidth]{fig4_spatial_macro_anchors.png}
+\caption{Original experimental visualizations of Phase~1 and Phase~2 (Method~1) on a representative SROIE receipt: (left) raw scan compared against deskewed, margin-bounded, and LAB-CLAHE conditioned output; (right) content-bounded spatial anchor regions delineating header, address overlap, table boundary, and summary totals zones.}
+\label{fig:prep_anchor}
+\end{figure*}
+
+\subsubsection{VLM Extraction [Method~2]}
+All anchored views $\mathcal{V}=[\mathbf{V}_1,\mathbf{V}_2,\mathbf{V}_3]$ enter the open-weight \textbf{Vision-Language Model} (\texttt{Qwen2.5-VL-3B-Instruct} \cite{bai2025qwen25vl}) simultaneously in one forward pass under \textbf{Schema-Guided Decoding}. A deterministic prompt $\mathbf{X}_{\mathrm{prompt}}$ binds each view index to its structural zone and constrains output syntax to a fixed JSON schema via greedy decoding (\texttt{do\_sample=False}):
+\begin{equation}
+\label{eq:vlm_decode}
+\hat{\mathbf{Y}}_{\mathrm{cand}} = \arg\max_{\mathbf{Y}} \prod_{t=1}^{T} P\!\left(y_t \mid y_{<t}, \mathcal{V}, \mathbf{X}_{\mathrm{prompt}}; \Theta_{\mathrm{base}} + \Delta\Theta_{\mathrm{LoRA}}\right).
+\end{equation}
+\textbf{Token Spatial Grounding} is reinforced through parameter-efficient fine-tuning that aligns visual anchor regions directly with emitted JSON field tokens, while \textbf{Relational Line-Item Parsing} defines the structural JSON schema for quantity--price--amount rows on itemized invoices; on the four-field SROIE v2 corpus (\texttt{company}, \texttt{date}, \texttt{address}, \texttt{total}), extraction targets the four annotated entities transparently without fabricating unannotated line-item labels.
+
+\subsection{Phase 3: Post-Processing ($\Phi_{\mathrm{post}}$)}
+The right block of Fig.~\ref{fig:methodology} performs deterministic, label-free verification and standardization across four ordered steps:
+\begin{enumerate}
+  \item \textbf{Symbolic Arithmetic Audit [Method~3]:} Evaluates candidate predictions without test ground truth using deterministic constraints: calendar validity (word-bounded four-digit-first date parsing within $[1990, 2030]$, rejecting corporate registration IDs such as \texttt{(1125830-V)}), monetary range plausibility ($0.01 \le v_{\mathrm{total}} \le 100{,}000$), structural completeness (non-empty strings, company $\neq$ address), and financial conservation laws whenever auxiliary line-item or tax fields are present ($\varepsilon=0.05$):
+  \begin{align}
+  \label{eq:conservation}
+  |Q_j P_j - T_j| &\le \varepsilon, \quad \Big|\sum_{j} T_j - \mathrm{Subtotal}\Big| \le \varepsilon, \nonumber\\
+  |\mathrm{Subtotal} &+ \mathrm{Tax} - \mathrm{Discount} - \mathrm{Total}| \le \varepsilon.
+  \end{align}
+  Because SROIE ground truth contains only four core fields without itemized rows or tax amounts, (\ref{eq:conservation}) is software-verified via unit tests and logged explicitly as \texttt{not\_applicable\_4field\_sroie} during SROIE evaluation.
+  \item \textbf{Targeted Visual Patch Re-Query Loop:} Triggered strictly when Method~3 flags an invalid field, cropping a high-contrast targeted patch (bottom 55\% for \texttt{total}, full canvas for \texttt{date}, top 45--55\% for \texttt{company}/\texttt{address}) for a single bounded re-query (\texttt{max\_retries=1}). A strict safety gate commits the refined field value \emph{only} if it passes Method~3, guaranteeing zero audit regressions.
+  \item \textbf{Field Validation and Formatting (ISO~8601):} Standardizes valid calendar dates to canonical ISO~8601 (\texttt{YYYY-MM-DD}), monetary totals to two-decimal floats, and merchant/address text to normalized uppercase.
+  \item \textbf{Structured Data Output (Validated JSON):} Emits the audit-checked, schema-compliant JSON object alongside machine-readable verification metadata.
+\end{enumerate}
+
+\subsection{Parameter-Efficient LoRA Adaptation of the VLM Backbone}
+To specialize \texttt{Qwen2.5-VL-3B-Instruct} for multi-view spatial grounding without overfitting recurring training vendors, we apply Low-Rank Adaptation (LoRA, $r=16$, $\alpha=32$, dropout $0.10$) \cite{hu2022lora} across all seven language attention and MLP projections (\texttt{q\_proj}, \texttt{k\_proj}, \texttt{v\_proj}, \texttt{o\_proj}, \texttt{gate\_proj}, \texttt{up\_proj}, \texttt{down\_proj}) while freezing the vision encoder (37,152,768 trainable parameters, or 0.98\% of 3.79B total). Training examples mirror inference multi-view tuples $[\mathbf{V}_1, \mathbf{V}_2, \mathbf{V}_3]$ identically, masking all prompt, system, visual, and padding tokens to $-100$ so cross-entropy loss optimizes strictly over assistant JSON tokens $\mathcal{T}_{\mathrm{asst}}$:
+\begin{equation}
+\label{eq:sft}
+\mathcal{L}_{\mathrm{SFT}}(\Delta\Theta) = -\frac{1}{|\mathcal{T}_{\mathrm{asst}}|} \sum_{t\in\mathcal{T}_{\mathrm{asst}}} \log P\!\left(y_t \mid y_{<t}, \mathcal{V}, \mathbf{X}_{\mathrm{prompt}}; \Theta_{\mathrm{base}} + \Delta\Theta\right).
+\end{equation}
+Training employs AdamW ($\eta=10^{-4}$, weight decay $0.05$), cosine learning-rate decay with 10\% linear warmup, effective batch size 8, gradient clipping (1.0), FP16 autocast with FP32 LoRA master weights and \texttt{GradScaler}, gradient checkpointing, per-epoch deterministic shuffling, atomic crash-safe checkpointing, and validation-loss early stopping (patience 2, $\Delta_{\min}=10^{-4}$) across all 94 validation receipts.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\subsection{Dataset Audit and Vendor-Stratified Partitioning}
+Experiments are conducted on the official ICDAR 2019 SROIE v2 corpus (626 official training receipts, 347 official test receipts; 973 total) \cite{huang2019icdar2019}. Following Krieger et al.'s \cite{krieger2023automated} vendor-stratification protocol, receipts are grouped by canonical vendor key (the first 10 uppercase alphanumeric characters of the merchant name). The 626 training receipts are split (seed 42) into 532 SFT training receipts (198 vendors) and 94 validation receipts (53 vendors). Test receipts whose vendor appears in the SFT training partition constitute the \textbf{In-Sample} split (253 receipts, 66 seen vendors), while test receipts from vendors absent from SFT training form the \textbf{Out-of-Sample} split (94 receipts, 79 unseen long-tail vendors), ensuring zero vendor leakage (Table~\ref{tab:dataset} and Fig.~\ref{fig:dataset_audit}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.58\textwidth]{fig1_dataset_audit_distribution.png}\hfill
+\includegraphics[width=0.40\textwidth]{fig2_vendor_stratification.png}
+\caption{Original dataset audit and stratification plots from the Kaggle experimental outputs: (left) target entity completeness, string-length profiles, and document text density across SROIE v2; (right) leakage-free vendor-stratified partitioning (532 Train, 94 Validation, 253 In-Sample Test, 94 Out-of-Sample Test).}
+\label{fig:dataset_audit}
+\end{figure*}
+
+\begin{table}[!t]
+\centering
+\caption{Vendor-Stratified ICDAR 2019 SROIE v2 Partitioning}
+\label{tab:dataset}
+\renewcommand{\arraystretch}{1.12}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Partition} & \textbf{Receipts} & \textbf{Unique Vendors} & \textbf{Share} \\
+\midrule
+Train (PEFT LoRA SFT) & 532 & 198 & 54.68\% \\
+Validation (Early Stopping) & 94 & 53 & 9.66\% \\
+Test --- In-Sample (Seen) & 253 & 66 & 26.00\% \\
+Test --- Out-of-Sample (Unseen) & 94 & 79 & 9.66\% \\
+\midrule
+\textbf{Total Corpus} & \textbf{973} & \textbf{---} & \textbf{100.00\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Controlled Five-Tier Ablation Protocol}
+All 347 test receipts are evaluated across five strictly cumulative configurations using PEFT's \texttt{disable\_adapter()} context to isolate base weights from adapted LoRA weights identically:
+\begin{itemize}
+  \item \textbf{Cond~A (Raw Base):} Raw full-image scan passed directly to base \texttt{Qwen2.5-VL-3B-Instruct}.
+  \item \textbf{Abl~B0 (+Pre-Processing Base):} Phase~1 visual pre-processing (single full view) passed to the base VLM.
+  \item \textbf{Cond~B (+Spatial Anchoring Base):} Phase~1 + Method~1 multi-view anchoring passed to the base VLM (\emph{Before FT}).
+  \item \textbf{Cond~C (+LoRA Fine-Tuned VLM):} Identical Phase~1 + Method~1 multi-view inputs evaluated with the Epoch~2 LoRA adapter (\emph{After FT}).
+  \item \textbf{Cond~D (Full Pipeline):} Cond~C + Phase~3 post-processing (Method~3 symbolic audit, targeted visual patch re-query loop, and ISO~8601 normalization).
+\end{itemize}
+Separately, zero-shot \texttt{Qwen3-VL-4B-Instruct} (4.44B parameters) is evaluated on 5 sample receipts solely as an isolated qualitative sanity check.
+
+\subsection{Configuration, Runtime Environment, and Evaluation Metrics}
+Table~\ref{tab:config} details full model, optimization, and Kaggle execution settings. Both predictions and ground truth undergo symmetric canonical normalization prior to scoring. We report thresholded \textbf{NES Macro-F1} ($\tau=0.80$), \textbf{Strict Normalized Exact Match (EM)}, \textbf{Document All-Fields Exact Accuracy}, \textbf{CER}, \textbf{WER}, monetary \textbf{Total MAE/RMSE} and \textbf{Numeric EM ($\le 0.01$)}, \textbf{Arithmetic Consistency Pass Rate (ACPR)}, \textbf{JSON Valid Rate}, and the \textbf{Vendor Layout Bias Gap} $\Delta\mathrm{F1}=\mathrm{F1}_{\mathrm{in}}-\mathrm{F1}_{\mathrm{out}}$. Uncertainty and significance are assessed via 1,000-resample Bootstrap 95\% confidence intervals, paired McNemar tests (exact binomial if discordant pairs $<25$; continuity-corrected $\chi^2$ otherwise), and paired Wilcoxon signed-rank tests on per-document mean NES.
+
+\begin{table}[!t]
+\centering
+\caption{Model, Training, and Kaggle Reproducibility Specification}
+\label{tab:config}
+\renewcommand{\arraystretch}{1.12}
+\footnotesize
+\begin{tabular}{@{}p{2.35cm}p{5.85cm}@{}}
+\toprule
+\textbf{Component} & \textbf{Specification} \\
+\midrule
+Primary Backbone & \texttt{Qwen2.5-VL-3B-Instruct} (3.75B base; vision frozen) \\
+LoRA Adapters & $r=16$, $\alpha=32$, dropout 0.10; 7 attn+MLP proj.\ (37.15M, 0.98\%) \\
+Anchored Views & Full canvas $\le 768$\,px; Header \& Summary ROIs $\le 448$\,px \\
+Optimization & AdamW ($\eta=10^{-4}$, wd 0.05), cosine 10\% warmup, eff.\ BS 8 \\
+Early Stopping & Max 5 epochs, patience 2; Best Epoch 2, stopped Epoch 4 \\
+Mixed Precision & FP16 autocast + FP32 LoRA master weights + \texttt{GradScaler} \\
+Kaggle Hardware & 2$\times$ Tesla T4 (14.56\,GB, CC 7.5); PyTorch 2.11, Transformers 5.20.2, PEFT 0.21.2, Python 3.13.16 \\
+Determinism & Seed 42; greedy decoding (\texttt{do\_sample=False}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experimental Results}
+\label{sec:results}
+
+\subsection{Multi-Epoch LoRA Convergence and Early Stopping}
+Table~\ref{tab:training_log} and Fig.~\ref{fig:loss_curves} document multi-epoch training over 532 training and 94 validation receipts. Training cross-entropy decreased steadily from 0.0909 (Epoch~1) to 0.0078 (Epoch~4), whereas validation loss reached its global minimum at \textbf{Epoch~2 (0.0365)} before rising at Epoch~3 (0.0388) and Epoch~4 (0.0431) as memorization emerged. Early stopping halted training cleanly at Epoch~4 and restored the Epoch~2 checkpoint, confirming that single-epoch adaptation under-fits (Val Loss 0.0414) while unstopped training over-fits seen suppliers.
+
+\begin{table}[!t]
+\centering
+\caption{Multi-Epoch LoRA Training and Validation Progression}
+\label{tab:training_log}
+\renewcommand{\arraystretch}{1.12}
+\footnotesize
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\textbf{Ep} & \textbf{Min} & \textbf{Train Loss} & \textbf{Val Loss} & \textbf{Val F1 / EM} & \textbf{Action} \\
+\midrule
+1 & 51.1 & 0.0909 & 0.0414 & 0.9896 / 0.9167 & Initial Best \\
+\textbf{2} & \textbf{49.7} & \textbf{0.0335} & \textbf{0.0365} & \textbf{0.9896 / 0.8958} & \textbf{Best Restored} \\
+3 & 49.6 & 0.0154 & 0.0388 & 0.9896 / 0.8854 & No Improv.\ (1/2) \\
+4 & 49.5 & 0.0078 & 0.0431 & 0.9896 / 0.8854 & Early Stop (2/2) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig5_training_validation_curves.png}
+\caption{Original multi-epoch PEFT LoRA learning curves: (a) epoch-level training vs.\ validation cross-entropy loss highlighting Best Epoch~2 (Val Loss 0.0365) and overfitting onset in Epochs~3--4; (b) step-level smoothed training loss with cosine warmup/decay learning rate; (c) validation extraction metrics.}
+\label{fig:loss_curves}
+\end{figure*}
+
+\subsection{Five-Tier Ablation and Statistical Significance}
+Table~\ref{tab:main_ablation} summarizes all five tiers across all 347 SROIE test receipts, paired with Bootstrap 95\% CIs and layout-gap visuals in Fig.~\ref{fig:ci_gap} and hypothesis tests in Table~\ref{tab:stats}. Every tier achieved 100.0\% valid JSON compliance.
+
+\begin{table*}[!t]
+\centering
+\caption{Five-Tier Sequential Ablation Results on Vendor-Stratified SROIE v2 ($n=347$: 253 In-Sample, 94 Out-of-Sample)}
+\label{tab:main_ablation}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{3.6pt}
+\footnotesize
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+\textbf{Condition} & \textbf{In F1} & \textbf{Out F1} & \textbf{Comb.\ F1 [95\% CI]} & \textbf{$\Delta$F1} & \textbf{Strict EM} & \textbf{Doc Exact} & \textbf{CER} & \textbf{Tot.\ MAE / RMSE} & \textbf{ACPR} & \textbf{Lat.\ (s)} \\
+\midrule
+Cond A: Raw Base & 0.9437 & 0.8747 & 0.9250 [0.9105, 0.9395] & 0.0690 & 0.7889 & 41.21\% & 0.0639 & 0.537 / 4.509 & 0.9856 & 7.08 \\
+Abl B0: +Pre-Proc.\ Base & 0.9555 & 0.8856 & 0.9366 [0.9236, 0.9488] & 0.0699 & 0.8019 & 43.23\% & 0.0510 & 0.366 / 3.605 & 0.9942 & 7.23 \\
+Cond B: +Spatial Base & 0.9397 & 0.8590 & 0.9179 [0.9027, 0.9337] & 0.0807 & 0.7464 & 35.45\% & 0.0626 & 4.409 / 49.41 & 0.9827 & 7.56 \\
+Cond C: +LoRA FT & 0.9792 & 0.9229 & 0.9640 [0.9532, 0.9733] & \textbf{0.0564} & 0.8401 & 51.30\% & 0.0286 & \textbf{0.080 / 0.730} & 0.9914 & 11.10 \\
+\textbf{Cond D: Full Pipeline} & \textbf{0.9802} & \textbf{0.9229} & \textbf{0.9647 [0.9546, 0.9741]} & 0.0574 & \textbf{0.8408} & \textbf{51.59\%} & \textbf{0.0280} & \textbf{0.080 / 0.730} & \textbf{0.9942} & 11.12 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.48\textwidth]{fig6_bootstrap_confidence_intervals.png}\hfill
+\includegraphics[width=0.50\textwidth]{fig7_benchmark_and_layout_gap.png}
+\caption{Original uncertainty and vendor-generalization visualizations: (left) non-parametric Bootstrap 95\% CIs (1,000 resamples) confirming strictly non-overlapping gains between zero-shot (A/B) and fine-tuned (C/D) tiers; (right) In-Sample vs.\ Out-of-Sample Macro-F1 and Layout Bias Gap ($\Delta\mathrm{F1}$).}
+\label{fig:ci_gap}
+\end{figure*}
+
+Four core findings emerge from Tables~\ref{tab:main_ablation} and \ref{tab:stats}:
+\begin{enumerate}
+  \item \textbf{Phase~1 Pre-Processing Consistently Improves Zero-Shot Extraction:} Visual pre-processing alone (\textbf{Abl~B0}) raised combined F1 by $+1.16\%$ ($0.9250\to 0.9366$), reduced CER by 20.2\% relative ($0.0639\to 0.0510$), and lowered total MAE from 0.537 to 0.366 at $+0.15$\,s latency.
+  \item \textbf{Un-Tuned Spatial Anchoring Degrades Zero-Shot Extraction ($H_1$ Rejected):} Feeding three anchored views to the un-adapted base model (\textbf{Cond~B}) lowered combined F1 to 0.9179 ($-0.71\%$ vs.\ Cond~A; McNemar $p=0.0251$, Wilcoxon $p=6.9\times 10^{-5}$) and inflated monetary RMSE to 49.41 due to occasional cash/line-item misreadings.
+  \item \textbf{Multi-Epoch LoRA Delivers Decisive Cross-Vendor Gains ($H_2$ Supported):} On identical multi-view inputs (\textbf{Cond~B$\to$C}), LoRA lifted combined F1 by $+4.61\%$ (McNemar $\chi^2=41.07$, $p<10^{-6}$, 63 vs.\ 8 discordant receipts; Wilcoxon $p<10^{-6}$), raised strict EM by $+9.37\%$, elevated document exact accuracy from 35.45\% to 51.30\%, and slashed total MAE by 98.2\% ($4.409\to 0.080$). Out-of-Sample F1 jumped $+6.38\%$ ($0.8590\to 0.9229$, exact McNemar $p=0.00635$, 11 vs.\ 1), confirming generalization to unseen long-tail vendors.
+  \item \textbf{Full Pipeline Surpasses Raw Baseline ($H_4$ Supported):} \textbf{Cond~D} reached 0.9647 combined F1 ($+3.97\%$ vs.\ Cond~A; McNemar $p=1.91\times 10^{-4}$, Wilcoxon $p<10^{-6}$), reduced CER by 56.2\% relative ($0.0639\to 0.0280$), cut Out-of-Sample total MAE from 0.600 to 0.023 (RMSE $5.220\to 0.121$), and compressed the Layout Bias Gap to 5.74\%—roughly one-third of OCR-LayoutLM's 17.42\% gap \cite{krieger2023automated}.
+\end{enumerate}
+
+\begin{table}[!t]
+\centering
+\caption{Paired Statistical Significance Tests ($\alpha=0.05$)}
+\label{tab:stats}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3.5pt}
+\footnotesize
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Split} & \textbf{Comparison} & \textbf{McNemar $p$ ($b/c$)} & \textbf{Wilcoxon $p$} & \textbf{Sig.} \\
+\midrule
+Comb. & Cond A vs.\ B & 0.0251 (46/26) & $6.9\times 10^{-5}$ & Yes$^\dagger$ \\
+\textbf{Comb.} & \textbf{Cond B vs.\ C (LoRA)} & \textbf{$<10^{-6}$ (8/63)} & \textbf{$<10^{-6}$} & \textbf{Yes} \\
+Comb. & Cond C vs.\ D (Post) & 1.0000 (0/1) & 1.0000 & No \\
+\textbf{Comb.} & \textbf{Cond A vs.\ D (Full)} & \textbf{0.00019 (26/62)} & \textbf{$<10^{-6}$} & \textbf{Yes} \\
+In & Cond B vs.\ C (LoRA) & $<10^{-6}$ (7/52) & $<10^{-6}$ & Yes \\
+In & Cond A vs.\ D (Full) & 0.00045 (21/52) & $<10^{-6}$ & Yes \\
+\textbf{Out} & \textbf{Cond B vs.\ C (LoRA)} & \textbf{0.00635 (1/11)} & \textbf{$<10^{-6}$} & \textbf{Yes} \\
+Out & Cond A vs.\ D (Full) & 0.3018 (5/10) & $4.0\times 10^{-5}$ & NES \\
+\bottomrule
+\multicolumn{5}{@{}p{8.2cm}@{}}{\scriptsize $^\dagger$Significant negative shift (Cond~B $<$ Cond~A zero-shot). $b/c$: documents exact only in first / second condition.}
+\end{tabular}
+\end{table}
+
+\subsection{Field-Level Evaluation}
+Table~\ref{tab:field_ft} and Fig.~\ref{fig:field_metrics} detail per-field extraction gains. Multi-epoch LoRA produced its largest strict-EM jump on \texttt{address} ($+18.73\%$ combined; $+21.34\%$ in-sample; $+11.70\%$ out-of-sample), pruning appended telephone/tax strings and street truncations. Across unseen out-of-sample vendors, LoRA boosted \texttt{company} F1 by $+11.70\%$ ($0.7128\to 0.8298$) and \texttt{total} F1 by $+9.57\%$ ($0.8617\to 0.9574$), with strict \texttt{total} EM reaching 94.68\% on unseen templates and 94.52\% overall (Numeric EM $\le 0.01$: 95.39\%).
+
+\begin{table}[!t]
+\centering
+\caption{Before vs.\ After LoRA Fine-Tuning (Cond~B $\to$ C, Combined)}
+\label{tab:field_ft}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Field} & \textbf{Base F1} & \textbf{LoRA F1} & \textbf{$\Delta$F1} & \textbf{Base EM} & \textbf{LoRA EM} & \textbf{$\Delta$CER} \\
+\midrule
+Company & 0.9020 & 0.9481 & $+0.0461$ & 0.8012 & 0.8761 & $-0.0446$ \\
+Date & 0.9741 & 0.9827 & $+0.0086$ & 0.9020 & 0.9280 & $-0.0063$ \\
+Address & 0.8876 & 0.9597 & $+0.0720$ & 0.4236 & 0.6110 & $-0.0446$ \\
+Total & 0.9078 & 0.9654 & $+0.0576$ & 0.8588 & 0.9452 & $-0.0403$ \\
+\midrule
+\textbf{Macro} & \textbf{0.9179} & \textbf{0.9640} & \textbf{$+0.0461$} & \textbf{0.7464} & \textbf{0.8401} & \textbf{$-0.0340$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.52\textwidth]{fig8_field_level_heatmap.png}\hfill
+\includegraphics[width=0.46\textwidth]{fig9_per_field_metrics.png}
+\caption{Original field-level experimental visualizations: (left) In-Sample vs.\ Out-of-Sample field-wise F1 heatmap across Conditions~A--D; (right) Condition~D multi-metric breakdown (Precision, Recall, NES F1, Strict EM F1, Mean NES) on the combined test set ($n=347$).}
+\label{fig:field_metrics}
+\end{figure*}
+
+\subsection{Symbolic Audit, Confusion Matrices, and Qualitative Cases}
+Fig.~\ref{fig:cm} summarizes confusion matrices over all 1,388 test field instances ($347\times 4$). Condition~D produced 1,167 strict normalized exact matches (\texttt{company} 304, \texttt{date} 323, \texttt{address} 212, \texttt{total} 328), 172 near-matches ($0.80\le\mathrm{NES}<1.0$), 49 substantive errors, and \textbf{0 missing fields}. Evaluating Phase~3 Method~3 against Condition~C errors yielded $\mathrm{TP}=1$, $\mathrm{FP}=2$, $\mathrm{FN}=221$, $\mathrm{TN}=1{,}164$ (Specificity 99.83\%, Precision 33.33\%, Recall 0.45\%). Across 347 receipts, 3 violations triggered the visual patch re-query loop (all in-sample; Out-of-Sample ACPR was 100.0%). The loop rescued 1 verified ground-truth failure—receipt \texttt{X51006619704} (\emph{MR.\ D.I.Y.}), recovering \texttt{2016-01-11} from Cond~C's invalid \texttt{10/2000} (Cond~A had output \texttt{10/10/2000})—with \textbf{0 regressions}, lifting ACPR to 99.42\% at $+0.02$\,s mean overhead (11.12\,s/receipt, or 5.40 receipts/min vs.\ LlamaExtractor's 30\,s/page \cite{yashwant2025invoice}; Fig.~\ref{fig:pareto}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig13_confusion_matrices.png}
+\caption{Original extraction and post-processing confusion matrices ($n=347$, 1,388 field instances): (a) Condition~D field-level outcome matrix; (b) strict entity detection confusion matrix; (c) Phase~3 symbolic audit diagnostic confusion matrix evaluated against Condition~C errors.}
+\label{fig:cm}
+\end{figure*}
+
+Table~\ref{tab:qualitative} displays real ground-truth comparisons extracted directly from \texttt{per\_invoice\_metrics.csv}, illustrating multi-field recovery (\texttt{X51005433518}), targeted visual patch rescue (\texttt{X51006619704}), SROIE ground-truth typo noise (\texttt{X51005230659}), and an unseen-vendor header failure (\texttt{X51005442388}). In the isolated 5-receipt check with zero-shot \texttt{Qwen3-VL-4B-Instruct} (7.41\,s mean latency, 100\% valid JSON), 4/5 receipts matched cleanly while \texttt{X51005200931} misread the total (\texttt{438.20} vs.\ \texttt{436.20}), date (\texttt{09/03/2018} vs.\ \texttt{09/02/2018}), and company (\texttt{GOGIANT ENGINEERING}).
+
+\begin{table*}[!t]
+\centering
+\caption{Actual Ground-Truth vs.\ Condition~A and Condition~D Comparisons (Directly from \texttt{per\_invoice\_metrics.csv})}
+\label{tab:qualitative}
+\renewcommand{\arraystretch}{1.13}
+\setlength{\tabcolsep}{3.8pt}
+\footnotesize
+\begin{tabular}{@{}p{2.05cm}p{1.75cm}p{3.95cm}p{3.65cm}p{3.95cm}p{1.85cm}@{}}
+\toprule
+\textbf{Doc ID (Split)} & \textbf{Case Type} & \textbf{Ground Truth (Comp / Date / Total)} & \textbf{Cond~A (Raw Base)} & \textbf{Cond~D (Full Pipeline)} & \textbf{Outcome} \\
+\midrule
+\texttt{X51005433518} (In) & Multi-Error Fix & UNIHAKKA INTL / 07 MAR 2018 / \$8.20 & UNIHAKKA / \textbf{18/22} / \textbf{58.20} (addr typos) & UNIHAKKA INTL / \textbf{2018-03-07} / \textbf{8.20} (clean addr) & Fail $\to$ \textbf{4/4 Exact} \\
+\texttt{X51006619704} (In) & Patch Rescue & MR.\ D.I.Y.\ (M) / 11-01-16 / RM 32.80 & MR.\ D.I.Y.\ / \textbf{10/10/2000} / 32.80 (+GST) & MR.\ D.I.Y.\ / \textbf{2016-01-11} / \textbf{32.80} (Cond~C: \texttt{10/2000}) & \textbf{Rescued 4/4} \\
+\texttt{X51007579725} (In) & Clean Match & THONG RECIPE / 27/06/18 / 58.70 & THONG RECIPE / 27/06/18 / 58.70 & THONG RECIPE / 2018-06-27 / 58.70 (ignores cash 100) & \textbf{4/4 Exact (1.00)} \\
+\texttt{X51005230659} (In) & GT Typo Noise & SWC ENT.\ / 08/01/2018 / 8.00 (\texttt{SEKYSEN 4}) & SWC ENT.\ / 08/01/2018 / 8.00 (\texttt{SEKSYSEN}) & SWC ENT.\ / 2018-01-08 / 8.00 (\texttt{SEKSYEN 4} correct) & Penalized by GT \\
+\texttt{X51005442388} (Out) & Hard Failure & CONTENTO / 20/03/18 / 21.60 & CONTENTO (L95761170-A) / 20/03/18 / RM 21.60 & \textbf{15 JALAN PERMAS 10/7} (in comp) / 2018-03-20 / 21.60 & Header shift (0.611) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Discussion}
+\label{sec:discussion}
+
+Comparing our results with published SROIE systems requires distinguishing OCR-assisted from OCR-free pipelines. Layout-aware token classifiers compiled in Table~1 of \cite{krieger2023automated} achieve 95.24\% (LayoutLM \cite{xu2020layoutlm}), 96.10\% (PICK \cite{yu2021pick}), 96.18\% (TRIE \cite{zhang2020trie}), 97.81\% (LayoutLMv2 \cite{xu2021layoutlmv2}), and 98.17\% (LAMBERT \cite{garncarek2021lambert}) on the unstratified test set using external OCR word bounding boxes. Our OCR-free 3B VLM attains 96.47\% combined Macro-F1 at $\tau=0.80$ (98.02\% In-Sample) and 84.08\% strict normalized exact match directly from image pixels. Presenting fuzzy and strict metrics together transparently exposes where autoregressive visual decoding still trails token tagging—primarily minor punctuation or single-character variants inside 60--90 character store addresses (61.10\% strict EM despite 97.23\% Mean NES).
+
+Two architectural insights stand out from the ablation. First, \emph{spatial anchoring and parameter-efficient fine-tuning behave synergistically rather than additively}: passing three anchored views without adaptation slightly distracted the zero-shot VLM ($-0.71\%$ F1), whereas fine-tuning on those same anchored views unlocked a $+4.61\%$ combined and $+6.38\%$ out-of-sample surge, substantially surpassing single-view pre-processing alone (Abl~B0: 93.66%). Second, \emph{compact multimodal LoRA adaptation substantially mitigates vendor layout bias}: containing $\Delta\mathrm{F1}$ to 5.74\% (and Out-of-Sample monetary MAE to 0.023) demonstrates that visual--semantic representations transfer far more reliably to unseen supplier layouts than coordinate-dependent OCR classifiers \cite{krieger2023automated}.
+
+\section{Error Analysis and Limitations}
+\label{sec:errors}
+
+Table~\ref{tab:errors} and Fig.~\ref{fig:errors_qual} quantify the 11-class document error taxonomy across all 347 test receipts. Excluding the intentional Phase~3 ISO~8601 standardization shift (\emph{Date Format Diff.\ Only}, rising from 36 to 322 because raw SROIE ground truth stores \texttt{DD/MM/YYYY} whereas Phase~3 standardizes to \texttt{YYYY-MM-DD}), Condition~D reduced every substantive failure mode: missing fields fell $2\to 0$ ($-100\%$), vendor hallucinations fell $62\to 39$ ($-37.1\%$), address drift fell $174\to 135$ ($-22.4\%$), low-contrast thermal ink errors fell $106\to 85$ ($-19.8\%$), digit ambiguities fell $21\to 17$ ($-19.0\%$), and cash/subtotal confusion dropped $4\to 2$ ($-50.0\%$).
+
+\begin{table}[!t]
+\centering
+\caption{11-Class Document Error Taxonomy ($n=347$ Receipts)}
+\label{tab:errors}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Error Taxonomy Class} & \textbf{Cond A} & \textbf{Cond D} & \textbf{$\Delta$} \\
+\midrule
+Missing Field / Empty & 2 (0.6\%) & \textbf{0 (0.0\%)} & $-2$ \\
+Date Semantic Error & 24 (6.9\%) & 24 (6.9\%) & 0 \\
+Numeric Digit Ambiguity ($\le 2$) & 21 (6.1\%) & \textbf{17 (4.9\%)} & $-4$ \\
+Total Cash/Subtotal Confusion & 4 (1.2\%) & \textbf{2 (0.6\%)} & $-2$ \\
+Decimal / Comma Error & 0 (0.0\%) & 0 (0.0\%) & 0 \\
+Vendor Name Truncation & 6 (1.7\%) & \textbf{4 (1.2\%)} & $-2$ \\
+Vendor Hallucination / Wrong & 62 (17.9\%) & \textbf{39 (11.2\%)} & $-23$ \\
+Address Multi-Line / Drift & 174 (50.1\%) & \textbf{135 (38.9\%)} & $-39$ \\
+Low-Contrast / Thermal Ink & 106 (30.5\%) & \textbf{85 (24.5\%)} & $-21$ \\
+Scan Skew Correlation & 1 (0.3\%) & 1 (0.3\%) & 0 \\
+\emph{Date Format Diff.\ Only (ISO)}$^\dagger$ & 36 (10.4\%) & 322 (92.8\%) & $+286$ \\
+\bottomrule
+\multicolumn{4}{@{}p{8.2cm}@{}}{\scriptsize $^\dagger$Intentional Phase~3 ISO~8601 standardization, not an extraction error.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.98\columnwidth]{fig10_latency_vs_performance.png}
+\caption{Original accuracy vs.\ inference latency Pareto frontier across all five tiers ($n=347$, Kaggle Tesla T4, FP16).}
+\label{fig:pareto}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.49\textwidth]{fig11_error_taxonomy_distribution.png}\hfill
+\includegraphics[width=0.49\textwidth]{fig12_sample_prediction_vs_gt.png}
+\caption{Original error analysis and qualitative outputs: (left) 11-class error frequency shift from Cond~A to Cond~D across 347 test receipts; (right) qualitative comparison showing a tiny low-contrast unseen-vendor failure (\texttt{X51005442388}) alongside a 4/4 exact match (\texttt{X51007579725}).}
+\label{fig:errors_qual}
+\end{figure*}
+
+Inspecting the 168 imperfect receipts in \texttt{failure\_cases\_detailed.csv} clarifies four concrete limitations:
+\begin{enumerate}
+  \item \textbf{Verification Scope on Four-Field SROIE:} Without ground-truth line items, subtotals, or tax lines, Method~3 cannot detect semantically plausible wrong digits (such as \texttt{438.20} vs.\ \texttt{436.20}, or 1-cent cash rounding in \texttt{X51007391390}). Accordingly, we explicitly distinguish syntactic verification pass rate (99.42\% ACPR) from extraction accuracy and do not claim 0\% arithmetic error on SROIE.
+  \item \textbf{Trade-Brand vs.\ Legal-Entity Ambiguity:} Unseen receipts printing both a storefront trade name and a legal \emph{SDN BHD} header account for most out-of-sample company misses (e.g., \texttt{X51006619869}).
+  \item \textbf{Benchmark Label Noise:} Strict exact match penalizes correctly transcribed predictions when official SROIE ground-truth strings contain spelling typos (e.g., \texttt{SEKYSEN}, \texttt{SND BHD}, \texttt{AMAPNG}).
+  \item \textbf{Missing Single-View LoRA Control and Multi-Seed Variance:} All runs used a single random seed (42), and a single-view LoRA ablation (Abl~B0+LoRA) was not executed; documenting this gap avoids over-attributing gains strictly to multi-view anchoring versus LoRA alone.
+\end{enumerate}
+
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+This study presented and systematically audited a three-phase, OCR-free multimodal framework for automated invoice information extraction uniting visual image pre-processing, spatial anchoring paired with parameter-efficiently adapted \texttt{Qwen2.5-VL-3B-Instruct} extraction, and deterministic post-processing with symbolic auditing and a safety-gated targeted visual patch re-query loop. Across all 347 vendor-stratified ICDAR 2019 SROIE v2 test receipts, the full pipeline raised combined Macro-F1 from 92.50\% to 96.47\% ($p=1.91\times 10^{-4}$), lifted strict normalized exact match from 78.89\% to 84.08\%, reduced character error rate by 56.2\% relative ($6.39\%\to 2.80\%$), cut monetary total MAE from 0.537 to 0.080, attained 99.42\% ACPR with zero refinement regressions, and narrowed the vendor layout bias gap to 5.74\%.
+
+Future work will evaluate the complete relational line-item parser and symbolic conservation equations (\ref{eq:conservation}) on itemized corporate invoice benchmarks (such as CORD-v2 and DocILE), execute multi-seed replication alongside a single-view LoRA ablation, and optimize quantized single-GPU decoding for higher production throughput.
+
+\begin{thebibliography}{14}
+
+\bibitem{krieger2023automated}
+F.~Krieger, P.~Drews, and B.~Funk, ``Automated invoice processing: Machine learning-based information extraction for long tail suppliers,'' \emph{Intelligent Systems with Applications}, vol.~20, p.~200285, 2023. DOI: \href{https://doi.org/10.1016/j.iswa.2023.200285}{https://doi.org/10.1016/j.iswa.2023.200285}
+
+\bibitem{yashwant2025invoice}
+S.~Yashwant, A.~Dubey, P.~Paikray, and G.~Thulsiram, ``Invoice information extraction: Methods and performance evaluation,'' \emph{arXiv preprint arXiv:2510.15727}, Oct.~2025. Available: \href{https://arxiv.org/abs/2510.15727}{https://arxiv.org/abs/2510.15727}
+
+\bibitem{saout2024overview}
+T.~Saout, F.~Lardeux, and F.~Saubion, ``An overview of data extraction from invoices,'' \emph{IEEE Access}, vol.~12, pp.~19872--19886, 2024. DOI: \href{https://doi.org/10.1109/ACCESS.2024.3360528}{https://doi.org/10.1109/ACCESS.2024.3360528}
+
+\bibitem{arslan2022end}
+H.~Arslan, ``End to end invoice processing application based on key fields extraction,'' \emph{IEEE Access}, vol.~10, pp.~78398--78413, 2022. DOI: \href{https://doi.org/10.1109/ACCESS.2022.3192828}{https://doi.org/10.1109/ACCESS.2022.3192828}
+
+\bibitem{wang2026invoiveocr}
+C.~Wang, J.~Zhang, and Y.~Yu, ``Invoiveocr: deep learning based automatic invoice recognition process,'' \emph{Discover Artificial Intelligence}, vol.~6, p.~636, 2026. DOI: \href{https://doi.org/10.1007/s44163-026-01140-3}{https://doi.org/10.1007/s44163-026-01140-3}
+
+\bibitem{huang2019icdar2019}
+Z.~Huang \emph{et~al.}, ``ICDAR2019 competition on scanned receipt OCR and information extraction,'' in \emph{Proc.\ Int.\ Conf.\ Document Analysis and Recognition (ICDAR)}, 2019, pp.~1516--1520. DOI: \href{https://doi.org/10.1109/ICDAR.2019.00244}{https://doi.org/10.1109/ICDAR.2019.00244}
+
+\bibitem{xu2020layoutlm}
+Y.~Xu \emph{et~al.}, ``LayoutLM: Pre-training of text and layout for document image understanding,'' in \emph{Proc.\ 26th ACM SIGKDD Int.\ Conf.\ Knowledge Discovery \& Data Mining}, 2020, pp.~1192--1200. DOI: \href{https://doi.org/10.1145/3394486.3403172}{https://doi.org/10.1145/3394486.3403172}
+
+\bibitem{xu2021layoutlmv2}
+Y.~Xu \emph{et~al.}, ``LayoutLMv2: Multi-modal pre-training for visually-rich document understanding,'' in \emph{Proc.\ 59th Annu.\ Meeting Assoc.\ Comput.\ Linguist.\ (ACL-IJCNLP)}, 2021, pp.~2579--2591. DOI: \href{https://doi.org/10.18653/v1/2021.acl-long.201}{https://doi.org/10.18653/v1/2021.acl-long.201}
+
+\bibitem{yu2021pick}
+W.~Yu \emph{et~al.}, ``PICK: Processing key information extraction from documents using improved graph learning-convolutional networks,'' in \emph{Proc.\ 25th Int.\ Conf.\ Pattern Recognition (ICPR)}, 2021, pp.~4363--4370. DOI: \href{https://doi.org/10.1109/ICPR48806.2021.9412927}{https://doi.org/10.1109/ICPR48806.2021.9412927}
+
+\bibitem{zhang2020trie}
+P.~Zhang \emph{et~al.}, ``TRIE: End-to-end text reading and information extraction for document understanding,'' in \emph{Proc.\ 28th ACM Int.\ Conf.\ Multimedia (ACM MM)}, 2020, pp.~1413--1422. DOI: \href{https://doi.org/10.1145/3394171.3413900}{https://doi.org/10.1145/3394171.3413900}
+
+\bibitem{garncarek2021lambert}
+{\L}.~Garncarek \emph{et~al.}, ``LAMBERT: Layout-aware language modeling for information extraction,'' in \emph{Proc.\ 16th Int.\ Conf.\ Document Analysis and Recognition (ICDAR)}, 2021, pp.~532--547. DOI: \href{https://doi.org/10.1007/978-3-030-86549-8\_34}{https://doi.org/10.1007/978-3-030-86549-8\_34}
+
+\bibitem{hu2022lora}
+E.~J.~Hu \emph{et~al.}, ``LoRA: Low-rank adaptation of large language models,'' in \emph{Proc.\ 10th Int.\ Conf.\ Learning Representations (ICLR)}, 2022. Available: \href{https://openreview.net/forum?id=nZeVKeeFYf9}{https://openreview.net/forum?id=nZeVKeeFYf9}
+
+\bibitem{bai2025qwen25vl}
+S.~Bai \emph{et~al.}, ``Qwen2.5-VL technical report,'' \emph{arXiv preprint arXiv:2502.13923}, Feb.~2025. Available: \href{https://arxiv.org/abs/2502.13923}{https://arxiv.org/abs/2502.13923}
+
+\bibitem{kim2022donut}
+G.~Kim \emph{et~al.}, ``OCR-free document understanding transformer,'' in \emph{Computer Vision -- ECCV 2022}, 2022, pp.~498--517. DOI: \href{https://doi.org/10.1007/978-3-031-19815-1\_29}{https://doi.org/10.1007/978-3-031-19815-1\_29}
+
+\end{thebibliography}
+
+\end{document}

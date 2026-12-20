@@ -1,0 +1,79 @@
+{
+  "environment": {
+    "python_version": "3.13.16",
+    "os_platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch_version": "2.11.0+cu130",
+    "transformers_version": "5.20.2",
+    "peft_version": "0.21.2",
+    "cuda_available": true,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "Tesla T4",
+        "vram_gb": 14.56,
+        "compute_capability": "7.5"
+      },
+      {
+        "index": 1,
+        "name": "Tesla T4",
+        "vram_gb": 14.56,
+        "compute_capability": "7.5"
+      }
+    ],
+    "selected_torch_dtype": "float16",
+    "use_amp_scaler": true
+  },
+  "dataset_splits": [
+    {
+      "Partition": "Train (PEFT LoRA SFT)",
+      "Documents": 532,
+      "Unique_Vendors": 198,
+      "Share_Pct": 54.68
+    },
+    {
+      "Partition": "Validation (Early Stopping)",
+      "Documents": 94,
+      "Unique_Vendors": 53,
+      "Share_Pct": 9.66
+    },
+    {
+      "Partition": "Test \u2014 In-Sample (Seen Vendors)",
+      "Documents": 253,
+      "Unique_Vendors": 66,
+      "Share_Pct": 26.0
+    },
+    {
+      "Partition": "Test \u2014 Out-of-Sample (Unseen Long-Tail)",
+      "Documents": 94,
+      "Unique_Vendors": 79,
+      "Share_Pct": 9.66
+    }
+  ],
+  "experiment_metadata": {
+    "execution_mode": "train_full",
+    "lora_active": true,
+    "lora_checkpoint": "/kaggle/working/checkpoints/best_model",
+    "timestamp": "2026-11-28T15:46:47.776142"
+  },
+  "hyperparameters": {
+    "seed": 42,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.1,
+    "lora_target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "learning_rate": 0.0001,
+    "weight_decay": 0.05,
+    "warmup_ratio": 0.1,
+    "num_train_epochs": 5,
+    "gradient_accumulation_steps": 8,
+    "early_stopping_patience": 2
+  }
+}

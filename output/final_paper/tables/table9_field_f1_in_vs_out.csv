@@ -1,0 +1,5 @@
+Condition,In_Company,In_Date,In_Address,In_Total,Out_Company,Out_Date,Out_Address,Out_Total
+Cond A (Raw Base),0.9407,0.9763,0.8933,0.9644,0.6915,0.9894,0.8817,0.9362
+Cond B (+Spatial Base),0.9723,0.9723,0.8893,0.9249,0.7128,0.9787,0.883,0.8617
+Cond C (+LoRA FT),0.9921,0.9842,0.9723,0.9684,0.8298,0.9787,0.9255,0.9574
+Cond D (Full Pipeline),0.9921,0.9881,0.9723,0.9684,0.8298,0.9787,0.9255,0.9574

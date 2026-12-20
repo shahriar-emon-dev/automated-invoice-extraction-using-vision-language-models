@@ -1,0 +1,4 @@
+split,n_docs,docs_with_any_violation,total_flagged_fields,audit_passed_rescues,audit_recovery_rate_pct,true_gt_rescues,true_gt_regressions,true_gt_rescue_rate_pct,pre_refinement_acpr,post_refinement_acpr
+in_sample,253,3,3,1,33.33,1,0,33.33,0.9881,0.9921
+out_of_sample,94,0,0,0,0.0,0,0,0.0,1.0,1.0
+combined,347,3,3,1,33.33,1,0,33.33,0.9914,0.9942

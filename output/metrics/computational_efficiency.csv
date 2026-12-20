@@ -1,0 +1,6 @@
+condition,mean_latency_sec,std_latency_sec,throughput_receipts_per_min,device,dtype
+condition_a,7.078,0.814,8.48,cuda,float16
+ablation_b0,7.225,1.113,8.3,cuda,float16
+condition_b,7.56,1.279,7.94,cuda,float16
+condition_c,11.103,1.433,5.4,cuda,float16
+condition_d,11.121,1.448,5.4,cuda,float16

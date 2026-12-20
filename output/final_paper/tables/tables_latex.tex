@@ -1,0 +1,39 @@
+% Auto-generated Journal-Ready LaTeX Tables (Requires \usepackage{booktabs})
+% Every value is dynamically computed from live Kaggle experimental runs.
+
+% --- TABLE 1: Main Ablation & Layout Bias Comparison ---
+\begin{table}[htbp]
+\centering
+\caption{Sequential Ablation Performance and Vendor Layout Bias Gap ($\Delta F1$) on SROIE v2.}
+\label{tab:main_ablation}
+\begin{tabular}{lcccccc}
+\toprule
+Condition & In-Sample F1 & Out-Sample F1 & Combined F1 & $\Delta F1$ & Strict EM & Latency (s) \\
+\midrule
+Condition A (Raw Base Zero-Shot) & 94.37 & 87.47 & 92.50 & +6.90 & 78.89 & 7.08 \\
+Ablation B0 (+Stage 0 Prep Only) & 95.55 & 88.56 & 93.66 & +6.99 & 80.19 & 7.23 \\
+Condition B (+Stage 1 Spatial Multi-View, Base) & 93.97 & 85.90 & 91.79 & +8.07 & 74.64 & 7.56 \\
+Condition C (+Stage 2 Multi-Epoch LoRA FT) & 97.92 & 92.29 & 96.40 & +5.64 & 84.01 & 11.10 \\
+Condition D (+Stage 3-5 Audit, Refine \& Norm) & 98.02 & 92.29 & 96.47 & +5.74 & 84.08 & 11.12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% --- TABLE 2: Field-Wise Metrics for Condition D (Combined Test) ---
+\begin{table}[htbp]
+\centering
+\caption{Field-Wise Extraction Performance of Condition D (Full Framework) on Combined SROIE Test Set.}
+\label{tab:field_metrics}
+\begin{tabular}{lcccccc}
+\toprule
+Entity Field & Precision & Recall & NES F1 & Strict EM & Mean NES & CER (\%) \\
+\midrule
+Company & 94.81 & 94.81 & 94.81 & 87.61 & 96.59 & 5.36 \\
+Date & 98.56 & 98.56 & 98.56 & 93.08 & 98.93 & 1.07 \\
+Address & 95.97 & 95.97 & 95.97 & 61.10 & 97.23 & 2.99 \\
+Total & 96.54 & 96.54 & 96.54 & 94.52 & 98.24 & 1.79 \\
+\midrule
+\textbf{Macro Avg.} & 96.47 & 96.47 & 96.47 & 84.08 & 97.75 & 2.80 \\
+\bottomrule
+\end{tabular}
+\end{table}
